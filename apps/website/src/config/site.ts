@@ -1,5 +1,5 @@
 /**
- * Central site configuration. Edit company details, links, and founder info here.
+ * Central site configuration. Edit company details, and links here.
  * In Phase 5 the dynamic parts (projects, posts, products) move to the CMS/API;
  * this file stays the home for static brand/identity values.
  */
@@ -18,13 +18,6 @@ export const site = {
     x: "https://x.com/strophic",
     linkedin: "https://www.linkedin.com/company/strophic",
     github: "https://github.com/strophic",
-  },
-  founder: {
-    name: "Shaik Hafeez",
-    role: "Founder & Principal Engineer",
-    shortBio:
-      "I started Strophic to help teams turn AI from a buzzword into shipped, dependable systems - and to build products I wish existed.",
-    portfolioUrl: "https://hafeez.strophic.in",
   },
 } as const;
 
@@ -46,7 +39,6 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
     title: "Company",
     items: [
       { label: "About", href: "/about" },
-      { label: "Founder", href: "/founder" },
       { label: "Careers", href: "/careers" },
       { label: "Contact", href: "/contact" },
     ],

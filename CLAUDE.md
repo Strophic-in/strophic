@@ -279,7 +279,7 @@ Build strictly in order; each phase is independently shippable and must pass §5
   modules). *Verified against real Neon + Supabase Storage; adversarial security review run + findings fixed.*
 - **Phase 2 - Public website (static + SEO)** ✅: design system + `@strophic/seo`, home, about, services
   (list + 6 detail), work (list + case studies), micro-saas (list + detail), blog (MDX collection + RSS),
-  contact, careers, "meet the founder" redirect, 404. Per-page metadata/OG/JSON-LD, sitemap, robots, no-JS-safe
+  contact, careers, 404 (no personal/founder page - the site is intentionally company-only). Per-page metadata/OG/JSON-LD, sitemap, robots, no-JS-safe
   reveal, generated OG image. *Build/typecheck/lint green; screenshot-QA'd. Pending: real content, Lighthouse/a11y audit.*
 - **Phase 3 - Lead engine** ✅: `Lead`/`LeadNote`/`NewsletterSubscriber` models, public `POST /contact`
   (persist + Resend confirmation + owner notification, honeypot + rate-limited) and newsletter subscribe/

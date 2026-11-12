@@ -47,6 +47,6 @@ admin **Settings → "Rebuild site"** button triggers the same hook manually. Wi
 - [ ] Rotate the seeded admin password.
 - [ ] Set the Supabase `media` bucket to public-read.
 - [ ] Add real content (services, projects, products, testimonials, blog, team).
-- [ ] Set founder name + portfolio URL + socials in `apps/website/src/config/site.ts`.
+- [ ] Set company socials in `apps/website/src/config/site.ts`.
 - [ ] Lighthouse/a11y audit (targets in `CLAUDE.md` §8).
 - [ ] Configure the website rebuild Deploy Hook.
