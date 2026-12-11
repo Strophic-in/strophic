@@ -1,6 +1,6 @@
 ---
-import Button from "./Button.astro";
 import Container from "./Container.astro";
+import ProblemBox from "./ProblemBox.astro";
 
 interface Props {
   title?: string;
@@ -11,12 +11,12 @@ interface Props {
   secondaryHref?: string;
 }
 const {
-  title = "Have a project for us?",
-  intro = "We're here to help. Tell us what you're building and we'll reply within one business day - let's connect.",
-  primaryLabel = "Let's connect",
+  title = "Tell us what's slowing you down.",
+  intro = "Describe the problem in a sentence or two. We'll reply within one business day with how we'd approach it.",
+  primaryLabel = "Prefer the full contact form?",
   primaryHref = "/contact",
-  secondaryLabel = "See our work",
-  secondaryHref = "/work",
+  secondaryLabel,
+  secondaryHref,
 } = Astro.props;
 ---
 
@@ -35,9 +35,16 @@ const {
       <div class="relative">
         <h2 class="mx-auto max-w-2xl text-3xl sm:text-4xl">{title}</h2>
         <p class="mx-auto mt-5 max-w-xl text-lg text-ink-400">{intro}</p>
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Button href={primaryHref} size="lg">{primaryLabel}</Button>
-          <Button href={secondaryHref} variant="outline" size="lg">{secondaryLabel}</Button>
+        <div class="mx-auto mt-8 flex max-w-2xl justify-center text-left">
+          <ProblemBox id="cta-problem" size="lg" />
+        </div>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm">
+          <a href={primaryHref} class="text-ink-300 underline underline-offset-4 hover:text-ink-100">{primaryLabel}</a>
+          {
+            secondaryLabel && secondaryHref && (
+              <a href={secondaryHref} class="text-ink-300 underline underline-offset-4 hover:text-ink-100">{secondaryLabel}</a>
+            )
+          }
         </div>
       </div>
     </div>

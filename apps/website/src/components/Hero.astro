@@ -1,8 +1,8 @@
 ---
-import { site } from "../config/site";
-import Button from "./Button.astro";
 import Container from "./Container.astro";
+import HeroDemo from "./HeroDemo.astro";
 import Icon from "./Icon.astro";
+import ProblemBox from "./ProblemBox.astro";
 
 // Optional overrides from the Homepage CMS ("hero" section). When omitted, the
 // styled defaults below are used.
@@ -28,8 +28,8 @@ const { title, subtitle, badge = "Available for new projects" } = Astro.props;
   </div>
 
   <Container class="relative">
-    <div class="flex min-h-[88vh] flex-col justify-center py-24">
-      <div class="max-w-3xl">
+    <div class="grid min-h-[80vh] items-center gap-12 py-20 lg:grid-cols-2 lg:gap-14 lg:py-24">
+      <div>
         <p
           data-reveal
           class="inline-flex items-center gap-2.5 rounded-full border border-ink-800 bg-ink-900/60 px-3.5 py-1.5 font-mono text-xs text-ink-300 backdrop-blur"
@@ -46,15 +46,15 @@ const { title, subtitle, badge = "Available for new projects" } = Astro.props;
         <h1
           data-reveal
           style="--reveal-delay:80ms"
-          class="mt-6 text-balance text-4xl leading-[1.08] sm:text-6xl lg:text-[4.5rem]"
+          class="mt-6 text-balance text-4xl leading-[1.08] sm:text-6xl"
         >
           {
             title ? (
               title
             ) : (
               <>
-                We <span class="font-serif italic text-brand-300">compose</span> AI, automation, and
-                software into systems that ship.
+                Tell us the problem. We <span class="font-serif italic text-brand-300">ship</span>{" "}
+                the system.
               </>
             )
           }
@@ -68,21 +68,24 @@ const { title, subtitle, badge = "Available for new projects" } = Astro.props;
           {
             subtitle
               ? subtitle
-              : `${site.tagline} Strophic is an AI consulting and product studio that turns ambitious ideas into dependable, measurable systems - and builds its own Micro-SaaS.`
+              : "Describe what slows your team down. We scope it, build it, and hand you a dependable system."
           }
         </p>
 
-        <div
-          data-reveal
-          style="--reveal-delay:240ms"
-          class="mt-9 flex flex-wrap items-center gap-3"
-        >
-          <Button href="/contact" size="lg">
-            Start a project
-            <Icon name="arrow-right" size={18} />
-          </Button>
-          <Button href="/work" variant="outline" size="lg">Explore our work</Button>
+        <div data-reveal style="--reveal-delay:240ms" class="mt-9">
+          <ProblemBox id="hero-problem" size="lg" />
+          <a
+            href="/work"
+            class="mt-5 inline-flex items-center gap-1.5 text-sm text-ink-400 transition-colors hover:text-ink-100"
+          >
+            See what we build
+            <Icon name="arrow-right" size={16} />
+          </a>
         </div>
+      </div>
+
+      <div data-reveal style="--reveal-delay:200ms" class="flex lg:justify-end">
+        <HeroDemo />
       </div>
     </div>
   </Container>

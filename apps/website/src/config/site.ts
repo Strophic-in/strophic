@@ -19,6 +19,13 @@ export const site = {
     linkedin: "https://www.linkedin.com/company/strophic",
     github: "https://github.com/strophic",
   },
+  // Slim bar above the header. Set to null to hide it.
+  // PLACEHOLDER claim: keep the text truthful about current availability, or set
+  // `announcement` to null to hide the bar.
+  announcement: {
+    text: "Now booking new projects",
+    href: "/contact",
+  } as { text: string; href: string } | null,
 } as const;
 
 export interface NavItem {

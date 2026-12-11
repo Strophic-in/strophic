@@ -340,6 +340,12 @@ Build strictly in order; each phase is independently shippable and must pass §5
   (architecture, api, database, env, deployment). *Verified against real Neon: analytics ingest dedupes visitors,
   dashboard aggregates correct; digest counts correct; security headers present, CORS/CSRF intact.* The
   accessibility/perf (Lighthouse) audit is a manual pre-launch step against the deployed site (targets in §8).
+- **Homepage redesign (contact-first)** - spec: `docs/superpowers/specs/2026-12-11-homepage-redesign-design.md`.
+  The hero has an illustrative `HeroDemo` and a paste-your-problem `ProblemBox`; submitting stores the text in
+  sessionStorage key `contact-prefill`, and `/contact` prefills its message field. `TechMarquee` shows the stack
+  strip. The announcement bar is `site.announcement` in `apps/website/src/config/site.ts`; its text is a
+  placeholder that must reflect real availability before launch (set to `null` to hide it). `CTASection` embeds
+  the `ProblemBox`, so every page using it carries it.
 
 When a phase completes, tick it here and bump "Current phase".
 

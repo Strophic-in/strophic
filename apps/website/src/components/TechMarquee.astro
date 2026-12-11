@@ -1,0 +1,50 @@
+---
+// Looping strip of text chips naming the tools we build with. Pure CSS (see
+// .marquee-track in global.css); the list is rendered twice so the -50% translate
+// loops seamlessly, and the copy is aria-hidden so screen readers hear it once.
+// Under reduced motion the animation stops, the duplicate is hidden, and the chips
+// wrap statically. Chips are text only (no third-party logos).
+export interface Props {
+  items?: string[];
+}
+
+const DEFAULT_ITEMS = [
+  'TypeScript',
+  'Astro',
+  'Next.js',
+  'Hono',
+  'Prisma',
+  'PostgreSQL',
+  'Supabase',
+  'Cloudflare',
+  'Vercel',
+  'Resend',
+  'Tailwind CSS',
+  'OpenAI',
+];
+
+const { items = DEFAULT_ITEMS } = Astro.props;
+
+const groupClass =
+  'flex shrink-0 list-none gap-3 pr-3 motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:pr-0';
+const chipClass =
+  'whitespace-nowrap rounded-full border border-ink-800 bg-ink-900/70 px-4 py-1.5 font-mono text-sm text-ink-300';
+---
+
+<div class="space-y-4">
+  <p class="text-center font-mono text-xs uppercase tracking-[0.22em] text-ink-500">
+    Tools we build with
+  </p>
+  <div
+    class="marquee-viewport overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+  >
+    <div class="marquee-track flex w-max motion-reduce:w-full">
+      <ul class={groupClass}>
+        {items.map((item) => <li class={chipClass}>{item}</li>)}
+      </ul>
+      <ul class={`${groupClass} marquee-dup motion-reduce:hidden`} aria-hidden="true">
+        {items.map((item) => <li class={chipClass}>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+</div>

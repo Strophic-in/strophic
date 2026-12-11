@@ -12,7 +12,7 @@ import ProjectCard from "../components/ProjectCard.astro";
 import Section from "../components/Section.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import ServiceCard from "../components/ServiceCard.astro";
-import Stats from "../components/Stats.astro";
+import TechMarquee from "../components/TechMarquee.astro";
 import TestimonialCard from "../components/TestimonialCard.astro";
 import { site } from "../config/site";
 import { industries } from "../data/industries";
@@ -103,6 +103,16 @@ const jsonLd = [faqSchema(homeFaqs)];
     )
   }
 
+  {
+    show("hero") && (
+      <div class="pb-6 sm:pb-10">
+        <Container>
+          <TechMarquee />
+        </Container>
+      </div>
+    )
+  }
+
   <!-- Services -->
   {
     show("services") && (
@@ -126,35 +136,65 @@ const jsonLd = [faqSchema(homeFaqs)];
     )
   }
 
-  <!-- Stats -->
-  <Section class="!pt-0">
-    <Container><Stats /></Container>
-  </Section>
-
-  <!-- Why us -->
+  <!-- How we work: process timeline + differentiators (each part keeps its own CMS toggle) -->
   {
-    show("why-us") && (
+    (show("process") || show("why-us")) && (
       <Section class="border-t border-ink-900">
         <Container>
-          <SectionHeading
-            eyebrow={configString(sec("why-us"), "eyebrow") ?? "Why Strophic"}
-            title={sec("why-us")?.title ?? "The difference is in what survives the demo"}
-            intro={
-              sec("why-us")?.subtitle ??
-              "Plenty of teams can show you a flashy prototype. Fewer can hand you something dependable that your business runs on."
-            }
-          />
-          <div class="mt-12 grid gap-px overflow-hidden rounded-2xl border border-ink-800 bg-ink-800 sm:grid-cols-2">
-            {differentiators.map((d) => (
-              <div data-reveal class="bg-ink-950 p-8">
-                <span class="grid h-11 w-11 place-items-center rounded-xl border border-ink-800 bg-ink-900 text-brand-300">
-                  <Icon name={d.icon} size={20} />
-                </span>
-                <h3 class="mt-5 text-lg font-medium text-ink-50">{d.title}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-ink-400">{d.body}</p>
+          {show("process") && (
+            <>
+              <SectionHeading
+                eyebrow={configString(sec("process"), "eyebrow") ?? "How we work"}
+                title={sec("process")?.title ?? "A composed process, four movements"}
+                intro={
+                  sec("process")?.subtitle ??
+                  "Structured enough to be predictable, flexible enough to handle the messy reality of real systems."
+                }
+              />
+              <ol class="mt-12 grid gap-8 lg:grid-cols-4 lg:gap-6">
+                {processSteps.map((step, i) => (
+                  <li data-reveal class="relative flex gap-5 lg:block">
+                    {i < processSteps.length - 1 && (
+                      <span
+                        class="absolute bottom-[-2rem] left-5 top-10 w-px bg-ink-800 lg:bottom-auto lg:left-12 lg:right-[-1.5rem] lg:top-5 lg:h-px lg:w-auto"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span class="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink-700 bg-ink-950 font-mono text-sm text-brand-600 dark:text-brand-300">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div class="lg:mt-5">
+                      <h3 class="text-lg font-medium text-ink-50">{step.title}</h3>
+                      <p class="mt-2 text-sm leading-relaxed text-ink-400">{step.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+          {show("why-us") && (
+            <div class:list={[show("process") && "mt-16"]}>
+              <SectionHeading
+                eyebrow={configString(sec("why-us"), "eyebrow") ?? "Why Strophic"}
+                title={sec("why-us")?.title ?? "The difference is in what survives the demo"}
+                intro={
+                  sec("why-us")?.subtitle ??
+                  "Plenty of teams can show you a flashy prototype. Fewer can hand you something dependable that your business runs on."
+                }
+              />
+              <div class="mt-10 grid gap-px overflow-hidden rounded-2xl border border-ink-800 bg-ink-800 sm:grid-cols-2 lg:grid-cols-4">
+                {differentiators.map((d) => (
+                  <div data-reveal class="bg-ink-950 p-6">
+                    <span class="grid h-10 w-10 place-items-center rounded-xl border border-ink-800 bg-ink-900 text-brand-300">
+                      <Icon name={d.icon} size={18} />
+                    </span>
+                    <h3 class="mt-4 text-base font-medium text-ink-50">{d.title}</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-ink-400">{d.body}</p>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          )}
         </Container>
       </Section>
     )
@@ -173,46 +213,19 @@ const jsonLd = [faqSchema(homeFaqs)];
               "We work across industries - wherever repetitive work, scattered tools, or untapped data are slowing a team down."
             }
           />
-          <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul class="mt-10 flex list-none flex-wrap gap-3">
             {industries.map((ind) => (
-              <div data-reveal class="flex items-start gap-4 rounded-2xl border border-ink-800/80 bg-ink-900/40 p-5">
-                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-ink-800 bg-ink-950 text-brand-300">
-                  <Icon name={ind.icon} size={18} />
+              <li
+                data-reveal
+                class="inline-flex items-center gap-2 rounded-full border border-ink-800 bg-ink-900/60 px-4 py-2 text-sm text-ink-200"
+              >
+                <span class="text-brand-300">
+                  <Icon name={ind.icon} size={16} />
                 </span>
-                <div>
-                  <h3 class="font-medium text-ink-100">{ind.name}</h3>
-                  <p class="mt-1 text-sm leading-relaxed text-ink-400">{ind.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </Section>
-    )
-  }
-
-  <!-- Process -->
-  {
-    show("process") && (
-      <Section class="border-t border-ink-900">
-        <Container>
-          <SectionHeading
-            eyebrow={configString(sec("process"), "eyebrow") ?? "How we work"}
-            title={sec("process")?.title ?? "A composed process, four movements"}
-            intro={
-              sec("process")?.subtitle ??
-              "Structured enough to be predictable, flexible enough to handle the messy reality of real systems."
-            }
-          />
-          <ol class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {processSteps.map((step, i) => (
-              <li data-reveal class="relative rounded-2xl border border-ink-800/80 bg-ink-900/40 p-6">
-                <span class="font-mono text-sm text-brand-400">{String(i + 1).padStart(2, "0")}</span>
-                <h3 class="mt-3 text-lg font-medium text-ink-50">{step.title}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-ink-400">{step.body}</p>
+                {ind.name}
               </li>
             ))}
-          </ol>
+          </ul>
         </Container>
       </Section>
     )
