@@ -1,5 +1,4 @@
 ---
-import Button from "./Button.astro";
 import Container from "./Container.astro";
 import ProblemBox from "./ProblemBox.astro";
 
@@ -43,9 +42,7 @@ const {
           <a href={primaryHref} class="text-ink-300 underline underline-offset-4 hover:text-ink-100">{primaryLabel}</a>
           {
             secondaryLabel && secondaryHref && (
-              <Button href={secondaryHref} variant="outline">
-                {secondaryLabel}
-              </Button>
+              <a href={secondaryHref} class="text-ink-300 underline underline-offset-4 hover:text-ink-100">{secondaryLabel}</a>
             )
           }
         </div>

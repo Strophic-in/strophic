@@ -7,7 +7,7 @@ const announcement = site.announcement;
 
 {
   announcement && (
-    <div class="border-b border-brand-500/20 bg-brand-500/15 text-ink-100">
+    <aside aria-label="Announcement" class="border-b border-brand-500/20 bg-brand-500/15 text-ink-100">
       <p class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-6 py-2 text-center text-sm lg:px-8">
         <span>{announcement.text}</span>
         <a
@@ -17,6 +17,6 @@ const announcement = site.announcement;
           Contact us <span aria-hidden="true">→</span>
         </a>
       </p>
-    </div>
+    </aside>
   )
 }

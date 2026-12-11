@@ -2,7 +2,8 @@
 // "Paste your problem" entry point. Submitting stashes the text in sessionStorage
 // (not the URL, so no personal data leaks into query strings) and sends the
 // visitor to /contact, which prefills its message field. Without JS the form
-// falls back to a plain GET to /contact and the text is dropped (acceptable).
+// falls back to a plain GET to /contact. The textarea has no `name`, so nothing
+// typed is sent in the URL (the visitor lands on a bare /contact).
 type Props = {
   id?: string;
   size?: "md" | "lg";
@@ -18,7 +19,6 @@ const buttonSize = size === "lg" ? "h-12 px-7 text-base" : "h-11 px-5 text-sm";
   <label for={id} class="sr-only">Describe the problem you want solved</label>
   <textarea
     id={id}
-    name="problem"
     rows={textareaRows}
     maxlength="2000"
     placeholder="Describe the problem you want solved…"

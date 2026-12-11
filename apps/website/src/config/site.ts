@@ -20,9 +20,10 @@ export const site = {
     github: "https://github.com/strophic",
   },
   // Slim bar above the header. Set to null to hide it.
-  // PLACEHOLDER: "Taking on 2 new projects this month" must reflect real availability before launch.
+  // PLACEHOLDER claim: keep the text truthful about current availability, or set
+  // `announcement` to null to hide the bar.
   announcement: {
-    text: "Taking on 2 new projects this month",
+    text: "Now booking new projects",
     href: "/contact",
   } as { text: string; href: string } | null,
 } as const;
