@@ -1,0 +1,59 @@
+---
+// "Paste your problem" entry point. Submitting stashes the text in sessionStorage
+// (not the URL, so no personal data leaks into query strings) and sends the
+// visitor to /contact, which prefills its message field. Without JS the form
+// falls back to a plain GET to /contact and the text is dropped (acceptable).
+type Props = {
+  id?: string;
+  size?: "md" | "lg";
+};
+
+const { id = "problem-input", size = "md" } = Astro.props;
+
+const textareaRows = size === "lg" ? 4 : 3;
+const buttonSize = size === "lg" ? "h-12 px-7 text-base" : "h-11 px-5 text-sm";
+---
+
+<form action="/contact" method="get" data-problem-box class="flex w-full max-w-2xl flex-col gap-3">
+  <label for={id} class="sr-only">Describe the problem you want solved</label>
+  <textarea
+    id={id}
+    name="problem"
+    rows={textareaRows}
+    maxlength="2000"
+    placeholder="Describe the problem you want solved…"
+    class="w-full resize-y rounded-2xl border border-ink-700 bg-ink-950 px-4 py-3 text-sm text-ink-100 placeholder:text-ink-500 focus-visible:border-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950"
+  ></textarea>
+  <div class="flex justify-end">
+    <button
+      type="submit"
+      class:list={[
+        "inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 font-medium text-white transition-colors hover:bg-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950",
+        buttonSize,
+      ]}
+    >
+      Start a project
+    </button>
+  </div>
+</form>
+
+<script>
+  const STORAGE_KEY = "contact-prefill";
+  const MAX_LENGTH = 2000;
+
+  document.querySelectorAll<HTMLFormElement>("[data-problem-box]").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const textarea = form.querySelector("textarea");
+      const value = (textarea?.value ?? "").trim();
+      if (value) {
+        try {
+          sessionStorage.setItem(STORAGE_KEY, value.slice(0, MAX_LENGTH));
+        } catch {
+          /* storage unavailable (private mode, quota) - still navigate */
+        }
+      }
+      location.href = "/contact";
+    });
+  });
+</script>

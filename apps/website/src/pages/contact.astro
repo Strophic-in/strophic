@@ -140,6 +140,21 @@ const socials: { label: string; href: string; icon: string }[] = [
   const msg = document.getElementById("contact-msg");
   const api = import.meta.env.PUBLIC_API_URL ?? "";
 
+  // Prefill from the "Start a project" box (ProblemBox). Only fill an empty
+  // message so we never overwrite text the visitor is already typing, and
+  // always clear the key so a reload doesn't re-populate it.
+  const PREFILL_KEY = "contact-prefill";
+  try {
+    const prefill = sessionStorage.getItem(PREFILL_KEY);
+    const messageField = document.getElementById("message") as HTMLTextAreaElement | null;
+    if (prefill && messageField && messageField.value === "") {
+      messageField.value = prefill;
+    }
+    if (prefill !== null) sessionStorage.removeItem(PREFILL_KEY);
+  } catch {
+    /* storage unavailable - the form works fine without prefill */
+  }
+
   const GENERIC_ERROR = "Something went wrong. Please email us directly and we'll jump on it.";
 
   // Pull a human-friendly reason out of the API's error envelope:
