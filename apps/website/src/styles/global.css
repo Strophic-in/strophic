@@ -149,6 +149,30 @@
     }
   }
 
+  /* Technology marquee: two identical groups, so translating by -50% loops with no jump.
+     Paused on hover; under reduced motion the duplicate is hidden and chips wrap statically. */
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .marquee-track {
+    animation: marquee 40s linear infinite;
+  }
+  .marquee-viewport:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  /* Layout overrides for reduced motion live in the markup as `motion-reduce:` utilities:
+     utilities outrank this components layer, so a rule here could not undo `flex`/`w-max`. */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none !important;
+    }
+  }
+
   /* Theme toggle: show only the icon for the current mode (set on <html>). */
   .theme-icon {
     display: none;
