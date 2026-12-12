@@ -4,6 +4,7 @@ import Container from "../components/Container.astro";
 import Icon from "../components/Icon.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Section from "../components/Section.astro";
+import Card from "../components/ui/Card.astro";
 import { site } from "../config/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
@@ -16,7 +17,7 @@ const description =
 
   <Section>
     <Container>
-      <div class="mx-auto max-w-2xl rounded-3xl border border-ink-800 bg-ink-900/40 p-8 text-center sm:p-12">
+      <Card variant="feature" class="mx-auto max-w-2xl text-center">
         <span class="mx-auto grid h-12 w-12 place-items-center rounded-xl border border-ink-800 bg-ink-950 text-brand-300">
           <Icon name="sparkles" size={22} />
         </span>
@@ -31,7 +32,7 @@ const description =
           </Button>
           <Button href="/about" variant="outline" size="lg">Learn about us</Button>
         </div>
-      </div>
+      </Card>
     </Container>
   </Section>
 </BaseLayout>

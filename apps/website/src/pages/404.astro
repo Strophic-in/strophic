@@ -1,7 +1,20 @@
 ---
-import Button from "../components/Button.astro";
 import Container from "../components/Container.astro";
+import Icon from "../components/Icon.astro";
+import Card from "../components/ui/Card.astro";
+import CardDescription from "../components/ui/CardDescription.astro";
+import CardTitle from "../components/ui/CardTitle.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const options = [
+  { title: "Back home", description: "Start again from the homepage and see what we build.", href: "/" },
+  {
+    title: "Problem Review",
+    description: "Not sure what to build? Get a written recommendation before anything is built.",
+    href: "/problem-review",
+  },
+  { title: "Contact us", description: "Tell us what you are trying to do and we will reply.", href: "/contact" },
+];
 ---
 
 <BaseLayout title="Page not found" description="The page you're looking for doesn't exist." noindex={true}>
@@ -12,9 +25,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <p class="mt-5 max-w-md text-lg text-ink-400">
         The page you're after doesn't exist or has moved. Let's get you back to something that does.
       </p>
-      <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <Button href="/" size="lg">Back home</Button>
-        <Button href="/contact" variant="outline" size="lg">Contact us</Button>
+      <div class="mt-10 grid w-full max-w-3xl gap-4 text-left sm:grid-cols-3">
+        {
+          options.map((o) => (
+            <Card variant="link" href={o.href} class="group">
+              <div class="flex h-full flex-col">
+                <CardTitle>{o.title}</CardTitle>
+                <CardDescription class="flex-1">{o.description}</CardDescription>
+                <span class="mt-5 inline-flex items-center gap-1.5 text-sm text-brand-300">
+                  Open
+                  <Icon name="arrow-right" size={16} class="transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </Card>
+          ))
+        }
       </div>
     </div>
   </Container>
