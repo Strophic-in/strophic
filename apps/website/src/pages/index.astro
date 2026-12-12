@@ -29,6 +29,16 @@ import {
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const services = await getServices();
+// Bento spans: pick wide tiles so the 3-column grid always ends on a full row (no orphan card).
+const wideTiles = new Set<number>(
+  services.length % 3 === 2
+    ? [0]
+    : services.length % 3 === 1 && services.length >= 4
+      ? [0, 3]
+      : services.length === 6
+        ? [0, 3, 5]
+        : [],
+);
 const featuredProjects = await getFeaturedProjects();
 const featuredProducts = await getFeaturedProducts();
 const featuredTestimonials = await getFeaturedTestimonials();
@@ -132,7 +142,7 @@ const jsonLd = [faqSchema(homeFaqs)];
           />
           <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
-              <div class:list={["flex", i === 0 && "lg:col-span-2"]}>
+              <div class:list={["flex", wideTiles.has(i) && "lg:col-span-2"]}>
                 <div class="w-full [&>a]:h-full">
                   <ServiceCard
                     icon={s.icon}
@@ -140,7 +150,7 @@ const jsonLd = [faqSchema(homeFaqs)];
                     title={s.title}
                     summary={s.summary}
                     href={`/services/${s.slug}`}
-                    featured={i === 0}
+                    featured={wideTiles.has(i)}
                   />
                 </div>
               </div>
