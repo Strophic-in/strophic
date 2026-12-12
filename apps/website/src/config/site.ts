@@ -14,10 +14,10 @@ export const site = {
   ogImage: "/og/default.png",
   social: {
     // TODO: replace with your real handles.
-    instagram: "https://instagram.com/strophic",
-    x: "https://x.com/strophic",
+    instagram: "https://www.instagram.com/strophic.in/",
+    x: "https://x.com/Strophic_in",
     linkedin: "https://www.linkedin.com/company/strophic",
-    github: "https://github.com/strophic",
+    github: "https://github.com/Strophic-in",
   },
   // Slim bar above the header. Set to null to hide it.
   // PLACEHOLDER claim: keep the text truthful about current availability, or set
