@@ -1,0 +1,53 @@
+---
+import Container from "./Container.astro";
+import Icon from "./Icon.astro";
+import ProblemReviewCompare from "./ProblemReviewCompare.astro";
+import Section from "./Section.astro";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props {
+  id?: string;
+}
+const { id } = Astro.props;
+
+const points = [
+  { title: "We study the market", text: "What already exists for your problem, and how people solve it today." },
+  { title: "We compare the options", text: "Build, buy or integrate, with the trade-offs written out plainly." },
+  { title: "We recommend one", text: "A clear answer with the reasoning, before any build work starts." },
+];
+---
+
+<Section id={id}>
+  <Container>
+    <SectionHeading
+      eyebrow="Problem Review"
+      title="Before we build, we do the homework"
+      intro="Give us a problem. We study the market, compare the options, and recommend the best solution."
+    />
+    <div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14">
+      <div>
+        <ol class="space-y-6">
+          {
+            points.map((p, i) => (
+              <li class="flex gap-4">
+                <span class="font-mono text-sm text-brand-300" aria-hidden="true">0{i + 1}</span>
+                <div>
+                  <h3 class="text-lg font-medium text-ink-50">{p.title}</h3>
+                  <p class="mt-1 text-sm leading-relaxed text-ink-400">{p.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <a
+          href="/problem-review"
+          class="mt-8 inline-flex items-center gap-2 text-sm font-medium text-ink-100 underline underline-offset-4 hover:text-brand-300"
+        >
+          How a Problem Review works
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+      <ProblemReviewCompare />
+    </div>
+  </Container>
+</Section>

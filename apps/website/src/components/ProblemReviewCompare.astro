@@ -1,0 +1,89 @@
+---
+import Badge from "./Badge.astro";
+import Icon from "./Icon.astro";
+import Card from "./ui/Card.astro";
+
+// One fixed, illustrative case. Deliberately no figures, prices or client names (honesty rule).
+const options = [
+  {
+    name: "Build",
+    pros: ["Fits your exact workflow", "You own the result"],
+    cons: ["Longest path to first use", "You maintain it afterwards"],
+    pick: false,
+  },
+  {
+    name: "Buy",
+    pros: ["Live quickly", "Vendor handles upkeep"],
+    cons: ["Rarely matches how your team triages", "Another subscription to manage"],
+    pick: false,
+  },
+  {
+    name: "Integrate",
+    pros: ["Reuses the inbox tools you already have", "Small, focused piece of custom work"],
+    cons: ["Depends on those tools' integrations", "Needs a clear set of triage rules"],
+    pick: true,
+  },
+];
+---
+
+<Card variant="comparison" as="figure" data-reveal aria-label="Illustrative Problem Review example">
+  <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 sm:px-8">
+    <Badge tone="amber">Illustrative example - not a real client</Badge>
+    <span class="font-mono text-[0.7rem] uppercase tracking-wider text-ink-500">Problem Review</span>
+  </div>
+
+  <div class="px-6 py-7 sm:px-8">
+    <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-300">1 · The problem</p>
+    <p class="mt-3 max-w-2xl text-balance text-2xl leading-snug tracking-tight text-ink-50 sm:text-3xl">
+      &ldquo;Support emails take too long to triage.&rdquo;
+    </p>
+  </div>
+
+  <div class="px-6 py-7 sm:px-8">
+    <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-300">2 · Options compared</p>
+    <div class="mt-5 grid gap-4 md:grid-cols-3">
+      {
+        options.map((o) => (
+          <div
+            class:list={[
+              "rounded-xl border p-5",
+              o.pick ? "border-brand-500/50 bg-brand-500/10" : "border-ink-800 bg-ink-900/40",
+            ]}
+          >
+            <h3 class="flex items-center justify-between text-lg font-medium text-ink-50">
+              {o.name}
+              {o.pick && <span class="font-mono text-[0.65rem] uppercase tracking-wider text-brand-300">Recommended</span>}
+            </h3>
+            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink-300">
+              {o.pros.map((p) => (
+                <li class="flex gap-2">
+                  <Icon name="check" size={16} class="mt-0.5 shrink-0 text-emerald-400" />
+                  <span><span class="sr-only">Pro: </span>{p}</span>
+                </li>
+              ))}
+            </ul>
+            <ul class="mt-3 space-y-2 border-t border-ink-800 pt-3 text-sm leading-relaxed text-ink-400">
+              {o.cons.map((c) => (
+                <li class="flex gap-2">
+                  <span class="mt-0.5 w-4 shrink-0 text-center text-amber-400" aria-hidden="true">-</span>
+                  <span><span class="sr-only">Con: </span>{c}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="bg-brand-500/5 px-6 py-7 sm:px-8">
+    <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-300">3 · Our recommendation</p>
+    <p class="mt-3 max-w-2xl text-lg leading-relaxed text-ink-100">
+      Integrate. Add a small triage step to the inbox your team already works in, rather than replacing it.
+    </p>
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-400">
+      Building from scratch is more than this problem needs, and a bought tool would force the team to change how it
+      works. Integrating keeps the change small and easy to reverse.
+    </p>
+  </div>
+</Card>

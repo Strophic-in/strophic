@@ -1,0 +1,159 @@
+---
+import { breadcrumbSchema, faqSchema, serviceSchema } from "@strophic/seo";
+import Container from "../components/Container.astro";
+import CTASection from "../components/CTASection.astro";
+import FaqList from "../components/FaqList.astro";
+import Icon from "../components/Icon.astro";
+import PageHeader from "../components/PageHeader.astro";
+import ProblemReviewCompare from "../components/ProblemReviewCompare.astro";
+import Section from "../components/Section.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Card from "../components/ui/Card.astro";
+import CardDescription from "../components/ui/CardDescription.astro";
+import CardHeader from "../components/ui/CardHeader.astro";
+import CardTitle from "../components/ui/CardTitle.astro";
+import { site } from "../config/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const description =
+  "Give us a problem. We study the market, compare the options, and recommend the best solution - a written Problem Review before any build work starts.";
+
+const gets = [
+  { icon: "gauge", title: "A market scan", text: "What already exists for your problem, who uses it, and where it falls short." },
+  { icon: "workflow", title: "Options compared", text: "Build, buy or integrate, with the trade-offs for each laid out side by side." },
+  { icon: "sparkles", title: "One recommendation", text: "Our pick and the reasoning behind it, so you can agree, push back or take it elsewhere." },
+];
+
+const steps = [
+  { title: "Tell us the problem", text: "A sentence or two is enough. Plain language is fine." },
+  { title: "We research", text: "We look at the market and the realistic ways to solve it." },
+  { title: "You get a written review", text: "The options, the trade-offs and our recommendation, in one document." },
+  { title: "You decide", text: "Build with us, build with someone else, or do nothing. All are fine." },
+];
+
+const audience = [
+  "You know something is slow, manual or broken, but not what to do about it.",
+  "You are weighing a tool you could buy against something custom.",
+  "You want a second opinion before committing budget to a build.",
+];
+
+const faqs = [
+  {
+    question: "What is a Problem Review?",
+    answer:
+      "A short written review we do before any build work. It covers what exists in the market, the realistic options compared (build, buy or integrate), and our recommendation with the reasoning.",
+  },
+  {
+    question: "Do I have to hire you afterwards?",
+    answer:
+      "No. The review is yours to keep. You can build with us, take it to another team, or decide not to proceed.",
+  },
+  {
+    question: "What do you need from me?",
+    answer:
+      "A description of the problem, who it affects, and the tools you use today. If you are not sure what matters, say what you know and we will ask for the rest.",
+  },
+  {
+    question: "What does it cost and how long does it take?",
+    answer: "Scope and timing are confirmed when you contact us.",
+  },
+];
+
+const url = new URL("/problem-review", site.url).toString();
+const jsonLd = [
+  serviceSchema({ name: "Problem Review", description, url, providerName: site.name, providerUrl: site.url }),
+  breadcrumbSchema([
+    { name: "Home", url: site.url },
+    { name: "Problem Review", url },
+  ]),
+  faqSchema(faqs),
+];
+---
+
+<BaseLayout title="Problem Review" description={description} jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="Problem Review"
+    title="Give us a problem. We'll tell you the best way to solve it."
+    intro="We study the market, compare the options, and recommend the best solution - in writing, before anything gets built."
+  />
+
+  <Section>
+    <Container>
+      <SectionHeading eyebrow="What you get" title="A clear answer, not a sales pitch" />
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {
+          gets.map((g) => (
+            <Card variant="feature" data-reveal>
+              <span class="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ink-800 bg-ink-900/60 text-brand-300">
+                <Icon name={g.icon} size={20} />
+              </span>
+              <CardHeader>
+                <CardTitle as="h3">{g.title}</CardTitle>
+                <CardDescription>{g.text}</CardDescription>
+              </CardHeader>
+            </Card>
+          ))
+        }
+      </div>
+    </Container>
+  </Section>
+
+  <Section tone="muted">
+    <Container>
+      <SectionHeading eyebrow="How it works" title="Four steps, no surprises" />
+      <ol class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          steps.map((s, i) => (
+            <li data-reveal class="border-t border-ink-700 pt-5">
+              <span class="font-mono text-sm text-brand-300" aria-hidden="true">0{i + 1}</span>
+              <h3 class="mt-2 text-lg font-medium text-ink-50">{s.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-400">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </Container>
+  </Section>
+
+  <Section>
+    <Container>
+      <div class="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <SectionHeading eyebrow="Who it's for" title="When you are not sure what to build" />
+        <ul class="space-y-4 text-lg leading-relaxed text-ink-300">
+          {
+            audience.map((a) => (
+              <li class="flex gap-3">
+                <Icon name="check" size={20} class="mt-1.5 shrink-0 text-brand-300" />
+                <span>{a}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </Container>
+  </Section>
+
+  <Section tone="muted">
+    <Container>
+      <SectionHeading
+        eyebrow="Example"
+        title="What a review looks like"
+        intro="One illustrative case, from problem to recommendation."
+      />
+      <div class="mt-12">
+        <ProblemReviewCompare />
+      </div>
+    </Container>
+  </Section>
+
+  <Section>
+    <Container>
+      <SectionHeading eyebrow="FAQ" title="Common questions" />
+      <div class="mt-10">
+        <FaqList items={faqs} />
+      </div>
+    </Container>
+  </Section>
+
+  <CTASection id="problem-review-cta" />
+</BaseLayout>
