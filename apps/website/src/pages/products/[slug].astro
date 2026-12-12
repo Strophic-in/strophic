@@ -7,6 +7,7 @@ import CTASection from "../../components/CTASection.astro";
 import Icon from "../../components/Icon.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import Section from "../../components/Section.astro";
+import Card from "../../components/ui/Card.astro";
 import { site } from "../../config/site";
 import { getProducts, renderBody } from "../../lib/content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -36,11 +37,8 @@ const jsonLd = [
     <Container>
       {
         product.coverImage && (
-          <div
-            data-reveal
-            class="mb-14 overflow-hidden rounded-2xl border border-ink-800 bg-ink-900/60 shadow-2xl shadow-brand-500/5"
-          >
-            <div class="flex items-center gap-1.5 border-b border-ink-800 bg-ink-950/80 px-4 py-2.5">
+          <Card variant="comparison" data-reveal class="mb-14 shadow-2xl shadow-brand-500/5">
+            <div class="flex items-center gap-1.5 bg-ink-950/80 px-4 py-2.5">
               <span class="h-2.5 w-2.5 rounded-full bg-ink-700" />
               <span class="h-2.5 w-2.5 rounded-full bg-ink-700" />
               <span class="h-2.5 w-2.5 rounded-full bg-ink-700" />
@@ -49,7 +47,7 @@ const jsonLd = [
               )}
             </div>
             <img src={product.coverImage} alt={`${product.name} website`} class="w-full" />
-          </div>
+          </Card>
         )
       }
       <div class="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
@@ -73,9 +71,11 @@ const jsonLd = [
           <ul class="mt-5 grid gap-3 sm:grid-cols-2">
             {
               product.features.map((f) => (
-                <li class="flex items-start gap-2.5 text-ink-300">
-                  <Icon name="check" size={18} class="mt-0.5 shrink-0 text-brand-400" />
-                  <span>{f}</span>
+                <li>
+                  <Card class="flex items-start gap-2.5 text-ink-300">
+                    <Icon name="check" size={18} class="mt-0.5 shrink-0 text-brand-400" />
+                    <span>{f}</span>
+                  </Card>
                 </li>
               ))
             }
@@ -83,7 +83,7 @@ const jsonLd = [
         </div>
 
         <aside>
-          <div class="sticky top-24 rounded-2xl border border-ink-800 bg-ink-900/40 p-6 text-center">
+          <Card class="sticky top-24 text-center">
             <p class="text-sm text-ink-400">
               {product.status === "SOON" ? "Launching soon" : "Available now"}
             </p>
@@ -99,7 +99,7 @@ const jsonLd = [
                 </Button>
               )
             }
-          </div>
+          </Card>
         </aside>
       </div>
     </Container>

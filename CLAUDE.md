@@ -346,6 +346,15 @@ Build strictly in order; each phase is independently shippable and must pass §5
   strip. The announcement bar is `site.announcement` in `apps/website/src/config/site.ts`; its text is a
   placeholder that must reflect real availability before launch (set to `null` to hide it). `CTASection` embeds
   the `ProblemBox`, so every page using it carries it.
+- **Site cards + Problem Review** - spec `docs/superpowers/specs/2026-12-11-site-cards-problem-review-design.md`.
+  Website cards are zero-JS `.astro` primitives in `apps/website/src/components/ui/` (`Card` variants
+  default|feature|comparison|link, plus `CardHeader/Title/Description/Content/Footer`; `href` makes the whole card
+  one link; styles are the `.card*` rules in `global.css`). All pages use them. In light mode the brand 200/300 text
+  tints map to darker steps for contrast. The named client offer **Problem Review** (written market scan + options
+  comparison + recommendation before any build) has a homepage section (`ProblemReviewSection`, illustrative
+  example) and a `/problem-review` page with Service/FAQ JSON-LD. **Owner TODOs:** give real Problem Review
+  price/turnaround (none is shown today), confirm the announcement-bar text, confirm the OpenAI chip in
+  `TechMarquee`.
 
 When a phase completes, tick it here and bump "Current phase".
 

@@ -2,11 +2,13 @@
 import { faqSchema } from "@strophic/seo";
 import Badge from "../components/Badge.astro";
 import ComingSoon from "../components/ComingSoon.astro";
+import Card from "../components/ui/Card.astro";
 import Container from "../components/Container.astro";
 import CTASection from "../components/CTASection.astro";
 import Hero from "../components/Hero.astro";
 import Icon from "../components/Icon.astro";
 import Newsletter from "../components/Newsletter.astro";
+import ProblemReviewSection from "../components/ProblemReviewSection.astro";
 import ProductCard from "../components/ProductCard.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Section from "../components/Section.astro";
@@ -27,6 +29,16 @@ import {
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const services = await getServices();
+// Bento spans: pick wide tiles so the 3-column grid always ends on a full row (no orphan card).
+const wideTiles = new Set<number>(
+  services.length % 3 === 2
+    ? [0]
+    : services.length % 3 === 1 && services.length >= 4
+      ? [0, 3]
+      : services.length === 6
+        ? [0, 3, 5]
+        : [],
+);
 const featuredProjects = await getFeaturedProjects();
 const featuredProducts = await getFeaturedProducts();
 const featuredTestimonials = await getFeaturedTestimonials();
@@ -39,32 +51,40 @@ const show = (key: string) => sec(key)?.enabled !== false;
 
 const differentiators = [
   {
-    icon: "rocket",
     title: "Shipped, not slideware",
     body: "We deliver working software in production - not decks and demos that quietly stall.",
   },
   {
-    icon: "gauge",
     title: "Measured by default",
     body: "Every AI feature ships with evaluations, so quality is a number you can see, not a hope.",
   },
   {
-    icon: "shield",
     title: "You own everything",
     body: "Code, infrastructure, and documentation are yours. No lock-in, no black boxes.",
   },
   {
-    icon: "sparkles",
     title: "Senior and hands-on",
     body: "You work directly with the people building it - no layers, no telephone game.",
   },
 ];
 
 const processSteps = [
-  { title: "Discover", body: "We dig into the problem and define what success looks like in numbers." },
-  { title: "Prototype", body: "A thin, working slice against your real data - usually within two weeks." },
-  { title: "Harden", body: "Guardrails, tests, observability, and cost controls before anything launches." },
-  { title: "Ship & support", body: "We deploy, hand over the playbook, and stay as long as you need us." },
+  {
+    title: "Discover",
+    body: "We dig into the problem and define what success looks like in numbers.",
+  },
+  {
+    title: "Prototype",
+    body: "A thin, working slice against your real data - usually within two weeks.",
+  },
+  {
+    title: "Harden",
+    body: "Guardrails, tests, observability, and cost controls before anything launches.",
+  },
+  {
+    title: "Ship & support",
+    body: "We deploy, hand over the playbook, and stay as long as you need us.",
+  },
 ];
 
 const homeFaqs = [
@@ -88,11 +108,7 @@ const homeFaqs = [
 const jsonLd = [faqSchema(homeFaqs)];
 ---
 
-<BaseLayout
-  title={`${site.name} - ${site.tagline}`}
-  description={site.description}
-  jsonLd={jsonLd}
->
+<BaseLayout title={`${site.name} - ${site.tagline}`} description={site.description} jsonLd={jsonLd}>
   {
     show("hero") && (
       <Hero
@@ -113,10 +129,12 @@ const jsonLd = [faqSchema(homeFaqs)];
     )
   }
 
+  <ProblemReviewSection id="problem-review" />
+
   <!-- Services -->
   {
     show("services") && (
-      <Section id="services">
+      <Section id="services" tone="muted">
         <Container>
           <SectionHeading
             eyebrow={configString(sec("services"), "eyebrow") ?? "What we do"}
@@ -127,8 +145,19 @@ const jsonLd = [faqSchema(homeFaqs)];
             }
           />
           <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((s) => (
-              <ServiceCard icon={s.icon} image={s.image} title={s.title} summary={s.summary} href={`/services/${s.slug}`} />
+            {services.map((s, i) => (
+              <div class:list={["flex", wideTiles.has(i) && "lg:col-span-2"]}>
+                <div class="w-full [&>a]:h-full">
+                  <ServiceCard
+                    icon={s.icon}
+                    image={s.image}
+                    title={s.title}
+                    summary={s.summary}
+                    href={`/services/${s.slug}`}
+                    featured={wideTiles.has(i)}
+                  />
+                </div>
+              </div>
             ))}
           </div>
         </Container>
@@ -139,7 +168,7 @@ const jsonLd = [faqSchema(homeFaqs)];
   <!-- How we work: process timeline + differentiators (each part keeps its own CMS toggle) -->
   {
     (show("process") || show("why-us")) && (
-      <Section class="border-t border-ink-900">
+      <Section>
         <Container>
           {show("process") && (
             <>
@@ -151,29 +180,29 @@ const jsonLd = [faqSchema(homeFaqs)];
                   "Structured enough to be predictable, flexible enough to handle the messy reality of real systems."
                 }
               />
-              <ol class="mt-12 grid gap-8 lg:grid-cols-4 lg:gap-6">
+              <ol class="mt-12 grid list-none gap-4 lg:grid-cols-4 lg:gap-0">
                 {processSteps.map((step, i) => (
-                  <li data-reveal class="relative flex gap-5 lg:block">
+                  <li data-reveal class="relative lg:pr-4">
                     {i < processSteps.length - 1 && (
                       <span
-                        class="absolute bottom-[-2rem] left-5 top-10 w-px bg-ink-800 lg:bottom-auto lg:left-12 lg:right-[-1.5rem] lg:top-5 lg:h-px lg:w-auto"
+                        class="bg-ink-700 absolute top-1/2 right-0 hidden h-px w-4 lg:block"
                         aria-hidden="true"
                       />
                     )}
-                    <span class="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink-700 bg-ink-950 font-mono text-sm text-brand-600 dark:text-brand-300">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <div class="lg:mt-5">
-                      <h3 class="text-lg font-medium text-ink-50">{step.title}</h3>
-                      <p class="mt-2 text-sm leading-relaxed text-ink-400">{step.body}</p>
-                    </div>
+                    <Card class="h-full">
+                      <span class="text-brand-600 dark:text-brand-300 font-mono text-sm">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 class="text-ink-50 mt-3 text-lg font-medium">{step.title}</h3>
+                      <p class="text-ink-400 mt-2 text-sm leading-relaxed">{step.body}</p>
+                    </Card>
                   </li>
                 ))}
               </ol>
             </>
           )}
           {show("why-us") && (
-            <div class:list={[show("process") && "mt-16"]}>
+            <div class:list={[show("process") && "mt-24"]}>
               <SectionHeading
                 eyebrow={configString(sec("why-us"), "eyebrow") ?? "Why Strophic"}
                 title={sec("why-us")?.title ?? "The difference is in what survives the demo"}
@@ -182,17 +211,22 @@ const jsonLd = [faqSchema(homeFaqs)];
                   "Plenty of teams can show you a flashy prototype. Fewer can hand you something dependable that your business runs on."
                 }
               />
-              <div class="mt-10 grid gap-px overflow-hidden rounded-2xl border border-ink-800 bg-ink-800 sm:grid-cols-2 lg:grid-cols-4">
-                {differentiators.map((d) => (
-                  <div data-reveal class="bg-ink-950 p-6">
-                    <span class="grid h-10 w-10 place-items-center rounded-xl border border-ink-800 bg-ink-900 text-brand-300">
-                      <Icon name={d.icon} size={18} />
+              <ul class="mt-12 grid list-none gap-x-16 gap-y-12 md:grid-cols-2">
+                {differentiators.map((d, i) => (
+                  <li data-reveal class="border-ink-800 border-t pt-6">
+                    <span
+                      class="text-brand-600 dark:text-brand-300 font-mono text-sm"
+                      aria-hidden="true"
+                    >
+                      {String(i + 1).padStart(2, "0")}
                     </span>
-                    <h3 class="mt-4 text-base font-medium text-ink-50">{d.title}</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-ink-400">{d.body}</p>
-                  </div>
+                    <h3 class="text-ink-50 mt-3 text-2xl leading-tight font-medium tracking-tight text-balance sm:text-3xl">
+                      {d.title}
+                    </h3>
+                    <p class="text-ink-400 mt-3 max-w-md text-base leading-relaxed">{d.body}</p>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           )}
         </Container>
@@ -203,7 +237,7 @@ const jsonLd = [faqSchema(homeFaqs)];
   <!-- Industries -->
   {
     show("industries") && (
-      <Section class="border-t border-ink-900">
+      <Section tone="muted">
         <Container>
           <SectionHeading
             eyebrow={configString(sec("industries"), "eyebrow") ?? "Who we help"}
@@ -213,19 +247,21 @@ const jsonLd = [faqSchema(homeFaqs)];
               "We work across industries - wherever repetitive work, scattered tools, or untapped data are slowing a team down."
             }
           />
-          <ul class="mt-10 flex list-none flex-wrap gap-3">
-            {industries.map((ind) => (
-              <li
-                data-reveal
-                class="inline-flex items-center gap-2 rounded-full border border-ink-800 bg-ink-900/60 px-4 py-2 text-sm text-ink-200"
-              >
-                <span class="text-brand-300">
-                  <Icon name={ind.icon} size={16} />
-                </span>
-                {ind.name}
-              </li>
-            ))}
-          </ul>
+          <Card class="mt-10">
+            <ul class="flex list-none flex-wrap gap-3">
+              {industries.map((ind) => (
+                <li
+                  data-reveal
+                  class="border-ink-800 bg-ink-950 text-ink-200 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm"
+                >
+                  <span class="text-brand-600 dark:text-brand-300">
+                    <Icon name={ind.icon} size={16} />
+                  </span>
+                  {ind.name}
+                </li>
+              ))}
+            </ul>
+          </Card>
         </Container>
       </Section>
     )
@@ -234,7 +270,7 @@ const jsonLd = [faqSchema(homeFaqs)];
   <!-- Featured work -->
   {
     show("featured-work") && (
-      <Section class="border-t border-ink-900">
+      <Section>
         <Container>
           <div class="flex items-end justify-between gap-6">
             <SectionHeading
@@ -247,7 +283,7 @@ const jsonLd = [faqSchema(homeFaqs)];
             />
             <a
               href="/work"
-              class="hidden shrink-0 items-center gap-1.5 text-sm text-brand-300 hover:text-brand-200 sm:inline-flex"
+              class="text-brand-300 hover:text-brand-200 hidden shrink-0 items-center gap-1.5 text-sm sm:inline-flex"
             >
               All case studies <Icon name="arrow-right" size={16} />
             </a>
@@ -271,7 +307,7 @@ const jsonLd = [faqSchema(homeFaqs)];
   <!-- Featured products -->
   {
     show("featured-products") && (
-      <Section class="border-t border-ink-900">
+      <Section tone="muted">
         <Container>
           <SectionHeading
             eyebrow={configString(sec("featured-products"), "eyebrow") ?? "Our products"}
@@ -300,7 +336,7 @@ const jsonLd = [faqSchema(homeFaqs)];
   <!-- Testimonials (hidden until real quotes exist in the CMS) -->
   {
     show("testimonials") && featuredTestimonials.length > 0 && (
-      <Section class="border-t border-ink-900">
+      <Section>
         <Container>
           <SectionHeading
             eyebrow={configString(sec("testimonials"), "eyebrow") ?? "In their words"}
@@ -320,13 +356,18 @@ const jsonLd = [faqSchema(homeFaqs)];
   <!-- Newsletter -->
   {
     show("newsletter") && (
-      <Section class="border-t border-ink-900">
+      <Section>
         <Container>
-          <div class="flex flex-col items-start justify-between gap-8 rounded-3xl border border-ink-800 bg-ink-900/40 p-8 sm:p-12 lg:flex-row lg:items-center">
+          <Card
+            variant="feature"
+            class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center"
+          >
             <div class="max-w-md">
               <Badge tone="brand">{configString(sec("newsletter"), "badge") ?? "Newsletter"}</Badge>
-              <h2 class="mt-4 text-2xl sm:text-3xl">{sec("newsletter")?.title ?? "Field notes on shipping AI"}</h2>
-              <p class="mt-3 text-ink-400">
+              <h2 class="mt-4 text-2xl sm:text-3xl">
+                {sec("newsletter")?.title ?? "Field notes on shipping AI"}
+              </h2>
+              <p class="text-ink-400 mt-3">
                 {sec("newsletter")?.subtitle ??
                   "Occasional, practical writing on AI, automation, and building products. No spam, unsubscribe anytime."}
               </p>
@@ -334,7 +375,7 @@ const jsonLd = [faqSchema(homeFaqs)];
             <div class="w-full lg:w-auto">
               <Newsletter />
             </div>
-          </div>
+          </Card>
         </Container>
       </Section>
     )

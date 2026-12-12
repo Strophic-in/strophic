@@ -1,0 +1,9 @@
+---
+interface Props {
+  as?: "h2" | "h3" | "h4";
+  class?: string;
+}
+const { as: Tag = "h3", class: className = "" } = Astro.props;
+---
+
+<Tag class:list={["text-lg font-medium leading-snug text-ink-50", className]}><slot /></Tag>

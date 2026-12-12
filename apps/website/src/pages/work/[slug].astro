@@ -5,6 +5,8 @@ import Container from "../../components/Container.astro";
 import CTASection from "../../components/CTASection.astro";
 import Icon from "../../components/Icon.astro";
 import Section from "../../components/Section.astro";
+import Card from "../../components/ui/Card.astro";
+import CardHeader from "../../components/ui/CardHeader.astro";
 import { site } from "../../config/site";
 import { getProjects, renderBody } from "../../lib/content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -90,13 +92,13 @@ const jsonLd = [
         <div class="space-y-10">
           <div>
             <h2 class="text-2xl">The outcome</h2>
-            <div class="mt-5 grid gap-px overflow-hidden rounded-2xl border border-ink-800 bg-ink-800 sm:grid-cols-3">
+            <div class="mt-5 grid gap-4 sm:grid-cols-3">
               {
                 project.results.map((r) => (
-                  <div class="bg-ink-950 p-6">
+                  <Card>
                     <Icon name="check" size={18} class="text-brand-400" />
                     <p class="mt-3 text-sm leading-relaxed text-ink-200">{r}</p>
-                  </div>
+                  </Card>
                 ))
               }
             </div>
@@ -122,12 +124,14 @@ const jsonLd = [
         </div>
 
         <aside>
-          <div class="sticky top-24 rounded-2xl border border-ink-800 bg-ink-900/40 p-6">
-            <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-ink-500">Tags</h2>
+          <Card class="sticky top-24">
+            <CardHeader>
+              <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-ink-400">Tags</h2>
+            </CardHeader>
             <div class="mt-4 flex flex-wrap gap-2">
               {project.tags.map((t) => <Badge>{t}</Badge>)}
             </div>
-          </div>
+          </Card>
         </aside>
       </div>
     </Container>

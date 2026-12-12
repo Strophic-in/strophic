@@ -7,6 +7,10 @@ import Icon from "../../components/Icon.astro";
 import Newsletter from "../../components/Newsletter.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import Section from "../../components/Section.astro";
+import Card from "../../components/ui/Card.astro";
+import CardDescription from "../../components/ui/CardDescription.astro";
+import CardFooter from "../../components/ui/CardFooter.astro";
+import CardTitle from "../../components/ui/CardTitle.astro";
 import { getApiBlogPosts } from "../../lib/content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
@@ -46,27 +50,26 @@ const description = "Practical writing on AI, automation, and building products 
           <p class="text-ink-400">No posts yet - check back soon.</p>
         ) : (
           <div class="grid gap-5 md:grid-cols-2">
+            {/* Card href makes each post one link; no anchors nested inside. */}
             {posts.map((post) => (
-              <a
-                href={`/blog/${post.slug}`}
-                data-reveal
-                class="group flex flex-col rounded-2xl border border-ink-800/80 bg-ink-900/40 p-6 transition-colors hover:border-ink-700"
-              >
-                <div class="flex items-center gap-3">
-                  <Badge tone="brand">{post.category}</Badge>
-                  <span class="font-mono text-xs text-ink-500">{post.readingTime} min read</span>
+              <Card variant="link" href={`/blog/${post.slug}`} data-reveal class="group">
+                <div class="flex h-full flex-col">
+                  <div class="flex items-center gap-3">
+                    <Badge tone="brand">{post.category}</Badge>
+                    <span class="font-mono text-xs text-ink-400">{post.readingTime} min read</span>
+                  </div>
+                  <CardTitle as="h2" class="mt-4 text-xl transition-colors group-hover:text-brand-300">
+                    {post.title}
+                  </CardTitle>
+                  <CardDescription class="mt-2 flex-1">{post.description}</CardDescription>
+                  <CardFooter class="mt-5 items-center justify-between border-t border-ink-800 pt-4 text-sm text-ink-400">
+                    <span>{formatDate(post.publishedAt)}</span>
+                    <span class="inline-flex items-center gap-1 text-brand-300">
+                      Read <Icon name="arrow-right" size={15} />
+                    </span>
+                  </CardFooter>
                 </div>
-                <h2 class="mt-4 text-xl font-medium text-ink-50 transition-colors group-hover:text-white">
-                  {post.title}
-                </h2>
-                <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-400">{post.description}</p>
-                <div class="mt-5 flex items-center justify-between border-t border-ink-800 pt-4 text-sm text-ink-500">
-                  <span>{formatDate(post.publishedAt)}</span>
-                  <span class="inline-flex items-center gap-1 text-brand-300">
-                    Read <Icon name="arrow-right" size={15} />
-                  </span>
-                </div>
-              </a>
+              </Card>
             ))}
           </div>
         )
@@ -77,9 +80,10 @@ const description = "Practical writing on AI, automation, and building products 
   <!-- Subscribe -->
   <Section class="!pt-0">
     <Container>
-      <div
+      <Card
+        variant="feature"
         data-reveal
-        class="flex flex-col items-start justify-between gap-8 rounded-3xl border border-ink-800 bg-ink-900/40 p-8 sm:p-12 lg:flex-row lg:items-center"
+        class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center"
       >
         <div class="max-w-md">
           <Badge tone="brand">Newsletter</Badge>
@@ -92,7 +96,7 @@ const description = "Practical writing on AI, automation, and building products 
         <div class="w-full lg:w-auto">
           <Newsletter />
         </div>
-      </div>
+      </Card>
     </Container>
   </Section>
 </BaseLayout>

@@ -1,0 +1,35 @@
+---
+interface Props {
+  variant?: "default" | "feature" | "comparison" | "link";
+  href?: string;
+  class?: string;
+  as?: "div" | "article" | "figure";
+  [attr: string]: unknown;
+}
+const { variant = "default", href, class: className = "", as: Tag = "div", ...rest } = Astro.props;
+
+// Link behaviour (hover, focus, single <a>) is independent of the visual variant, so an href
+// never drops feature/comparison styling. variant="link" without an href has nothing to link to
+// and renders as a plain default card rather than an href-less <a>.
+const isLink = Boolean(href);
+const look = variant === "link" ? "default" : variant;
+const classes = [
+  "card",
+  `card--${look}`,
+  isLink && "card--link",
+  look === "feature" ? "p-8 md:p-10" : look === "comparison" ? "p-0" : "p-6",
+  className,
+];
+---
+
+{
+  isLink ? (
+    <a href={href} class:list={[...classes, "block"]} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <Tag class:list={classes} {...rest}>
+      <slot />
+    </Tag>
+  )
+}

@@ -3,6 +3,10 @@ import Container from "../components/Container.astro";
 import Icon from "../components/Icon.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Section from "../components/Section.astro";
+import Card from "../components/ui/Card.astro";
+import CardContent from "../components/ui/CardContent.astro";
+import CardFooter from "../components/ui/CardFooter.astro";
+import CardTitle from "../components/ui/CardTitle.astro";
 import { site } from "../config/site";
 import { services } from "../data/services";
 import { getSocialLinks } from "../lib/content";
@@ -87,32 +91,41 @@ const socials: { label: string; href: string; icon: string }[] = [
         </div>
 
         <aside class="space-y-8">
-          <div class="rounded-2xl border border-ink-800 bg-ink-900/40 p-6">
-            <h2 class="text-lg font-medium text-ink-50">Prefer email?</h2>
-            <a
-              href={`mailto:${site.email}`}
-              class="mt-2 inline-flex items-center gap-2 text-brand-300 hover:text-brand-200"
-            >
-              <Icon name="mail" size={18} />
-              {site.email}
-            </a>
-          </div>
-          <div class="rounded-2xl border border-ink-800 bg-ink-900/40 p-6">
-            <h2 class="text-lg font-medium text-ink-50">What happens next</h2>
-            <ol class="mt-4 space-y-3 text-sm text-ink-400">
-              <li class="flex gap-2.5">
-                <Icon name="check" size={16} class="mt-0.5 shrink-0 text-brand-400" /> We read your message and reply within one business day.
-              </li>
-              <li class="flex gap-2.5">
-                <Icon name="check" size={16} class="mt-0.5 shrink-0 text-brand-400" /> A short call to understand the problem and constraints.
-              </li>
-              <li class="flex gap-2.5">
-                <Icon name="check" size={16} class="mt-0.5 shrink-0 text-brand-400" /> A clear proposal with scope, timeline, and price.
-              </li>
-            </ol>
-          </div>
-          <div class="rounded-2xl border border-ink-800 bg-ink-900/40 p-6">
-            <h2 class="text-lg font-medium text-ink-50">Find us</h2>
+          <Card>
+            <CardTitle as="h2">Prefer email?</CardTitle>
+            <CardContent>
+              <a
+                href={`mailto:${site.email}`}
+                class="inline-flex items-center gap-2 text-brand-300 hover:text-brand-200"
+              >
+                <Icon name="mail" size={18} />
+                {site.email}
+              </a>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardTitle as="h2">What happens next</CardTitle>
+            <CardContent>
+              <ol class="space-y-3 text-sm text-ink-400">
+                <li class="flex gap-2.5">
+                  <Icon name="check" size={16} class="mt-0.5 shrink-0 text-brand-400" /> We read your message and reply within one business day.
+                </li>
+                <li class="flex gap-2.5">
+                  <Icon name="check" size={16} class="mt-0.5 shrink-0 text-brand-400" /> A short call to understand the problem and constraints.
+                </li>
+                <li class="flex gap-2.5">
+                  <Icon name="check" size={16} class="mt-0.5 shrink-0 text-brand-400" /> A clear proposal with scope, timeline, and price.
+                </li>
+              </ol>
+            </CardContent>
+            <CardFooter>
+              <a href="/problem-review" class="text-sm text-brand-300 hover:text-brand-200">
+                Not sure what to build? Ask for a Problem Review.
+              </a>
+            </CardFooter>
+          </Card>
+          <Card>
+            <CardTitle as="h2">Find us</CardTitle>
             <div class="mt-4 flex gap-2">
               {
                 socials.map((s) => (
@@ -128,7 +141,7 @@ const socials: { label: string; href: string; icon: string }[] = [
                 ))
               }
             </div>
-          </div>
+          </Card>
         </aside>
       </div>
     </Container>

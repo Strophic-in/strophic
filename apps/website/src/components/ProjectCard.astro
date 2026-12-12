@@ -2,6 +2,9 @@
 import type { Project } from "../data/projects";
 import Badge from "./Badge.astro";
 import Icon from "./Icon.astro";
+import Card from "./ui/Card.astro";
+import CardTitle from "./ui/CardTitle.astro";
+import CardDescription from "./ui/CardDescription.astro";
 
 interface Props {
   project: Project & { coverImage?: string | null };
@@ -14,13 +17,16 @@ const titleHref = project.url ?? caseStudyHref;
 const isExternal = Boolean(project.url);
 ---
 
-<article
+<!-- No href on Card: the cover and the title are separate anchors, so the card itself is not a link.
+     The padding is removed (!p-0) so the cover image runs edge to edge; the body keeps its own p-6. -->
+<Card
+  as="article"
   data-reveal
-  class="group flex flex-col overflow-hidden rounded-2xl border border-ink-800/80 bg-ink-900/40 transition-colors hover:border-ink-700"
+  class="group flex flex-col overflow-hidden !p-0 transition-colors hover:border-ink-700"
 >
   <a
     href={caseStudyHref}
-    class="relative block aspect-[16/10] overflow-hidden"
+    class="relative block aspect-[16/10] overflow-hidden focus-visible:outline-offset-[-2px]"
     style={`background-image:${gradient}`}
     aria-label={`${project.title} case study`}
   >
@@ -52,7 +58,7 @@ const isExternal = Boolean(project.url);
           />
         )
       }
-      <h3 class="text-lg font-medium text-ink-50">
+      <CardTitle>
         <a
           href={titleHref}
           target={isExternal ? "_blank" : undefined}
@@ -62,9 +68,9 @@ const isExternal = Boolean(project.url);
           {project.title}
           {isExternal && <Icon name="external-link" size={15} class="text-ink-400" />}
         </a>
-      </h3>
+      </CardTitle>
     </div>
-    <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-400">{project.summary}</p>
+    <CardDescription class="mt-2 flex-1">{project.summary}</CardDescription>
     <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap gap-x-3 gap-y-1">
         {project.tags.map((t) => <span class="font-mono text-[0.7rem] text-ink-500">#{t}</span>)}
@@ -77,4 +83,4 @@ const isExternal = Boolean(project.url);
       </a>
     </div>
   </div>
-</article>
+</Card>

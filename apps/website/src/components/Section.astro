@@ -2,10 +2,12 @@
 interface Props {
   id?: string;
   class?: string;
+  // "muted" adds a quiet tinted band to separate stacked sections without a hard border.
+  tone?: "default" | "muted";
 }
-const { id, class: className = "" } = Astro.props;
+const { id, class: className = "", tone = "default" } = Astro.props;
 ---
 
-<section id={id} class:list={["py-20 sm:py-28", className]}>
+<section id={id} class:list={["py-16 sm:py-24", tone === "muted" && "bg-ink-900/30", className]}>
   <slot />
 </section>

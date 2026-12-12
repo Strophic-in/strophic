@@ -4,6 +4,9 @@ import Container from "../../components/Container.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import Section from "../../components/Section.astro";
 import ServiceCard from "../../components/ServiceCard.astro";
+import Card from "../../components/ui/Card.astro";
+import CardDescription from "../../components/ui/CardDescription.astro";
+import CardTitle from "../../components/ui/CardTitle.astro";
 import { getServices } from "../../lib/content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
@@ -21,6 +24,12 @@ const description =
 
   <Section>
     <Container>
+      <Card variant="feature" href="/problem-review" data-reveal class="group mb-10">
+        <CardTitle as="h2" class="text-2xl sm:text-3xl">Not sure which service you need?</CardTitle>
+        <CardDescription class="max-w-md text-base">
+          Give us the problem. We study the market, compare the options, and recommend the best solution - that is a Problem Review.
+        </CardDescription>
+      </Card>
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {
           services.map((s) => (
