@@ -2,6 +2,12 @@
 import type { Product } from "../data/products";
 import Badge from "./Badge.astro";
 import Icon from "./Icon.astro";
+import Card from "./ui/Card.astro";
+import CardHeader from "./ui/CardHeader.astro";
+import CardTitle from "./ui/CardTitle.astro";
+import CardDescription from "./ui/CardDescription.astro";
+import CardContent from "./ui/CardContent.astro";
+import CardFooter from "./ui/CardFooter.astro";
 
 interface Props {
   product: Product;
@@ -11,7 +17,7 @@ const tone = product.status === "LIVE" ? "live" : product.status === "BETA" ? "b
 const gradient = `linear-gradient(135deg, ${product.accent[0]}, ${product.accent[1]})`;
 ---
 
-<div data-reveal class="flex flex-col rounded-2xl border border-ink-800/80 bg-ink-900/40 p-6">
+<Card data-reveal class="flex flex-col">
   <div class="flex items-center justify-between">
     {
       product.logoImage ? (
@@ -32,19 +38,23 @@ const gradient = `linear-gradient(135deg, ${product.accent[0]}, ${product.accent
     }
     <Badge tone={tone}>{product.status}</Badge>
   </div>
-  <h3 class="mt-5 text-lg font-medium text-ink-50">{product.name}</h3>
-  <p class="mt-2 text-sm leading-relaxed text-ink-400">{product.tagline}</p>
-  <ul class="mt-4 space-y-2">
-    {
-      product.features.map((f) => (
-        <li class="flex items-start gap-2 text-sm text-ink-300">
-          <Icon name="check" size={16} class="mt-0.5 shrink-0 text-brand-400" />
-          {f}
-        </li>
-      ))
-    }
-  </ul>
-  <div class="mt-6 flex items-center justify-between border-t border-ink-800 pt-4">
+  <CardHeader class="mt-5">
+    <CardTitle>{product.name}</CardTitle>
+    <CardDescription>{product.tagline}</CardDescription>
+  </CardHeader>
+  <CardContent>
+    <ul class="space-y-2">
+      {
+        product.features.map((f) => (
+          <li class="flex items-start gap-2">
+            <Icon name="check" size={16} class="mt-0.5 shrink-0 text-brand-400" />
+            {f}
+          </li>
+        ))
+      }
+    </ul>
+  </CardContent>
+  <CardFooter class="justify-between border-t border-ink-800 pt-4">
     <span class="text-sm text-ink-400">{product.pricing}</span>
     <a
       href={`/products/${product.slug}`}
@@ -52,5 +62,5 @@ const gradient = `linear-gradient(135deg, ${product.accent[0]}, ${product.accent
     >
       Details <Icon name="arrow-right" size={15} />
     </a>
-  </div>
-</div>
+  </CardFooter>
+</Card>
