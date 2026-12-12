@@ -1,0 +1,32 @@
+---
+interface Props {
+  variant?: "default" | "feature" | "comparison" | "link";
+  href?: string;
+  class?: string;
+  as?: "div" | "article" | "figure";
+  [attr: string]: unknown;
+}
+const { variant = "default", href, class: className = "", as: Tag = "div", ...rest } = Astro.props;
+
+// A card with an href is always the link variant: one <a> is the whole hit target.
+const isLink = variant === "link" || Boolean(href);
+const kind = isLink ? "link" : variant;
+const classes = [
+  "card",
+  `card--${kind}`,
+  kind === "feature" ? "p-8 md:p-10" : kind === "comparison" ? "p-0" : "p-6",
+  className,
+];
+---
+
+{
+  isLink ? (
+    <a href={href} class:list={[...classes, "block"]} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <Tag class:list={classes} {...rest}>
+      <slot />
+    </Tag>
+  )
+}

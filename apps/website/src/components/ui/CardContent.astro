@@ -1,0 +1,8 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+---
+
+<div class:list={["mt-4 text-sm leading-relaxed text-ink-300", className]}><slot /></div>
