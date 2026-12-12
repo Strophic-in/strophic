@@ -1,0 +1,34 @@
+---
+import { site } from "../config/site";
+
+const { posthogKey, posthogHost, product } = site.analytics;
+---
+
+{
+  posthogKey && (
+    <div id="ph-config" hidden data-key={posthogKey} data-host={posthogHost} data-product={product} />
+  )
+}
+
+<script>
+  // PostHog loads after the page is idle so it never competes with first paint.
+  const el = document.getElementById("ph-config");
+  if (el && navigator.doNotTrack !== "1") {
+    const { key, host, product } = el.dataset;
+    const start = async () => {
+      const { default: posthog } = await import("posthog-js");
+      posthog.init(key ?? "", {
+        api_host: host,
+        // Anonymous visitors don't get person profiles (cheaper, fewer cookies' worth of data).
+        person_profiles: "identified_only",
+        capture_pageview: true,
+        capture_pageleave: true,
+      });
+      // Tag every event so several products can share one PostHog project.
+      posthog.register({ product });
+    };
+    const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
+    if (idle) idle(start);
+    else setTimeout(start, 1500);
+  }
+</script>

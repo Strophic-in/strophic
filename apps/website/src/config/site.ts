@@ -26,6 +26,14 @@ export const site = {
     text: "Now booking new projects",
     href: "/contact",
   } as { text: string; href: string } | null,
+  // PostHog Cloud (US). The project key is public by design (it ships to browsers).
+  // Cookies are on and there is no consent banner yet; add one when traffic grows.
+  // Set `posthogKey` to "" to disable tracking.
+  analytics: {
+    posthogKey: "phc_zKeVKiZxcVY7EqdFSRWzEk87iLLyN3YdoKDqVWz6iM8N",
+    posthogHost: "https://us.i.posthog.com",
+    product: "strophic-website",
+  },
 } as const;
 
 export interface NavItem {
