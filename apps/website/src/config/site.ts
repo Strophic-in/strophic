@@ -15,7 +15,7 @@ export const site = {
   social: {
     // TODO: replace with your real handles.
     instagram: "https://www.instagram.com/strophic.in/",
-    x: "https://x.com/strophic",
+    x: "https://x.com/Strophic_in",
     linkedin: "https://www.linkedin.com/company/strophic",
     github: "https://github.com/Strophic-in",
   },
