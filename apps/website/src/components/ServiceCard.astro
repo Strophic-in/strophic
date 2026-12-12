@@ -10,12 +10,14 @@ interface Props {
   title: string;
   summary: string;
   href: string;
+  /** Larger bento tile: feature styling and bigger type. */
+  featured?: boolean;
 }
-const { icon, image, title, summary, href } = Astro.props;
+const { icon, image, title, summary, href, featured = false } = Astro.props;
 ---
 
 <!-- The whole card is one link (Card with href), so no anchors are nested inside it. -->
-<Card variant="link" href={href} data-reveal class="group">
+<Card variant={featured ? "feature" : "link"} href={href} data-reveal class="group">
   <div class="flex h-full flex-col">
     {
       image ? (
@@ -31,8 +33,8 @@ const { icon, image, title, summary, href } = Astro.props;
         </span>
       )
     }
-    <CardTitle class="mt-5">{title}</CardTitle>
-    <CardDescription class="mt-2 flex-1">{summary}</CardDescription>
+    <CardTitle class:list={["mt-5", featured && "text-2xl sm:text-3xl"]}>{title}</CardTitle>
+    <CardDescription class:list={["mt-2 flex-1", featured && "max-w-md text-base"]}>{summary}</CardDescription>
     <span class="mt-5 inline-flex items-center gap-1.5 text-sm text-brand-300">
       Learn more
       <Icon name="arrow-right" size={16} class="transition-transform group-hover:translate-x-0.5" />
