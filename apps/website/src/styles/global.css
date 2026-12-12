@@ -17,7 +17,7 @@
   }
 
   /* Light theme: reverse the ink ramp so the same components (which use ink-950
-     for surfaces and ink-50 for text) render light. Brand/amber are unchanged. */
+     for surfaces and ink-50 for text) render light. Brand text tints (200/300) darken below. */
   html.light {
     color-scheme: light;
     --color-ink-50: #0a0b14;
@@ -31,6 +31,10 @@
     --color-ink-800: #d7d9e8;
     --color-ink-900: #ecedf5;
     --color-ink-950: #f6f7fb;
+    /* Brand text tints are pale lavenders meant for dark surfaces; on a light page they fail AA, so
+       the two text-tint steps map to darker brand steps in light mode only. */
+    --color-brand-200: var(--color-brand-700);
+    --color-brand-300: var(--color-brand-600);
   }
 
   html {

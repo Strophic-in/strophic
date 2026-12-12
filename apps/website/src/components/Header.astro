@@ -17,13 +17,13 @@ import Icon from "./Icon.astro";
       <span class="font-serif text-lg font-semibold tracking-tight text-ink-50">{site.name}</span>
     </a>
 
-    <ul class="hidden items-center gap-1 md:flex">
+    <ul class="hidden items-center gap-1 lg:flex">
       {
         primaryNav.map((item) => (
           <li>
             <a
               href={item.href}
-              class="rounded-full px-3.5 py-2 text-sm text-ink-300 transition-colors hover:bg-ink-900 hover:text-ink-50"
+              class="whitespace-nowrap rounded-full px-3.5 py-2 text-sm text-ink-300 transition-colors hover:bg-ink-900 hover:text-ink-50"
             >
               {item.label}
             </a>
@@ -45,14 +45,14 @@ import Icon from "./Icon.astro";
         <span class="theme-icon theme-icon--dark"><Icon name="moon" size={19} /></span>
       </button>
 
-      <div class="hidden md:flex">
+      <div class="hidden lg:flex">
         <Button href="/contact" size="sm">Start a project</Button>
       </div>
 
       <button
         type="button"
         id="menu-toggle"
-        class="grid h-10 w-10 place-items-center rounded-lg text-ink-200 hover:bg-ink-900 md:hidden"
+        class="grid h-10 w-10 place-items-center rounded-lg text-ink-200 hover:bg-ink-900 lg:hidden"
         aria-label="Open menu"
         aria-controls="mobile-menu"
         aria-expanded="false"
@@ -62,7 +62,7 @@ import Icon from "./Icon.astro";
     </div>
   </nav>
 
-  <div id="mobile-menu" class="hidden border-t border-ink-900 bg-ink-950 md:hidden">
+  <div id="mobile-menu" class="hidden border-t border-ink-900 bg-ink-950 lg:hidden">
     <ul class="space-y-1 px-6 py-4">
       {
         [...primaryNav, { label: "Contact", href: "/contact" }].map((item) => (
