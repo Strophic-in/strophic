@@ -1,5 +1,6 @@
 ---
 import AnnouncementBar from "../components/AnnouncementBar.astro";
+import Analytics from "../components/Analytics.astro";
 import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
@@ -57,6 +58,7 @@ const apiUrl = (import.meta.env.PUBLIC_API_URL ?? "").replace(/\/+$/, "");
       <slot />
     </main>
     <Footer />
+    <Analytics />
 
     <script>
       // Scroll-reveal: progressive enhancement; content is visible without JS via CSS fallback.
