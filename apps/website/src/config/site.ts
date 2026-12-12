@@ -35,6 +35,7 @@ export interface NavItem {
 
 export const primaryNav: NavItem[] = [
   { label: "Services", href: "/services" },
+  { label: "Problem Review", href: "/problem-review" },
   { label: "Work", href: "/work" },
   { label: "Products", href: "/products" },
   { label: "About", href: "/about" },
@@ -56,6 +57,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { label: "Case studies", href: "/work" },
       { label: "Micro-SaaS", href: "/products" },
       { label: "Services", href: "/services" },
+      { label: "Problem Review", href: "/problem-review" },
       { label: "Blog", href: "/blog" },
     ],
   },

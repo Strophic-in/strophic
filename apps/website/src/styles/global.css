@@ -162,7 +162,8 @@
   .marquee-track {
     animation: marquee 40s linear infinite;
   }
-  .marquee-viewport:hover .marquee-track {
+  .marquee-viewport:hover .marquee-track,
+  .marquee-viewport[data-paused] .marquee-track {
     animation-play-state: paused;
   }
   /* Layout overrides for reduced motion live in the markup as `motion-reduce:` utilities:

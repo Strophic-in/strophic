@@ -21,6 +21,7 @@ const isCenter = align === "center";
   ]}
 >
   {eyebrow && <Eyebrow class={isCenter ? "justify-center" : ""}>{eyebrow}</Eyebrow>}
-  <h2 class="mt-5 text-3xl sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">{title}</h2>
+  <h2 class="mt-4 text-balance text-3xl leading-[1.1] tracking-tight sm:text-4xl lg:text-[2.75rem]">{title}</h2>
+  <div class:list={["mt-5 h-px w-12 bg-brand-400/40", isCenter && "mx-auto"]} aria-hidden="true"></div>
   {intro && <p class="mt-5 text-lg leading-relaxed text-ink-400">{intro}</p>}
 </div>

@@ -18,12 +18,12 @@ const { eyebrow, title, intro } = Astro.props;
   >
   </div>
   <Container class="relative">
-    <div class="max-w-3xl py-20 sm:py-28">
+    <div class="max-w-3xl py-16 sm:py-24">
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h1 data-reveal class="mt-5 text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
+      <h1 data-reveal class="mt-5 text-balance text-4xl leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">{title}</h1>
       {
         intro && (
-          <p data-reveal style="--reveal-delay:80ms" class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-400">
+          <p data-reveal style="--reveal-delay:80ms" class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-400 sm:text-xl">
             {intro}
           </p>
         )

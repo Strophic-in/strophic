@@ -32,10 +32,22 @@ const chipClass =
 ---
 
 <div class="space-y-4">
-  <p class="text-center font-mono text-xs uppercase tracking-[0.22em] text-ink-500">
-    Tools we build with
-  </p>
+  <div class="flex items-center justify-center gap-3">
+    <p class="font-mono text-xs uppercase tracking-[0.22em] text-ink-500">Tools we build with</p>
+    <button
+      type="button"
+      id="marquee-toggle"
+      aria-pressed="false"
+      aria-label="Pause scrolling technologies"
+      hidden
+      class="inline-flex h-6 w-6 items-center justify-center rounded-full border border-ink-800 text-ink-400 transition-colors hover:text-ink-100 motion-reduce:hidden"
+    >
+      <svg class="marquee-icon-pause" width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1.5" y="1" width="2.5" height="8" rx="0.5"></rect><rect x="6" y="1" width="2.5" height="8" rx="0.5"></rect></svg>
+      <svg class="marquee-icon-play hidden" width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M2 1l7 4-7 4z"></path></svg>
+    </button>
+  </div>
   <div
+    id="marquee-viewport"
     class="marquee-viewport overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
   >
     <div class="marquee-track flex w-max motion-reduce:w-full">
@@ -48,3 +60,21 @@ const chipClass =
     </div>
   </div>
 </div>
+
+<script>
+  // Enhancement only: without JS the button stays `hidden` and the marquee just scrolls.
+  const btn = document.getElementById("marquee-toggle");
+  const viewport = document.getElementById("marquee-viewport");
+  if (btn && viewport) {
+    btn.hidden = false;
+    btn.addEventListener("click", () => {
+      const paused = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(paused));
+      btn.setAttribute("aria-label", paused ? "Play scrolling technologies" : "Pause scrolling technologies");
+      if (paused) viewport.dataset.paused = "";
+      else delete viewport.dataset.paused;
+      btn.querySelector(".marquee-icon-pause")?.classList.toggle("hidden", paused);
+      btn.querySelector(".marquee-icon-play")?.classList.toggle("hidden", !paused);
+    });
+  }
+</script>
