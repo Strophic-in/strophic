@@ -33,7 +33,7 @@ const chipClass =
 
 <div class="space-y-4">
   <div class="flex items-center justify-center gap-3">
-    <p class="font-mono text-xs uppercase tracking-[0.22em] text-ink-500">Tools we build with</p>
+    <p class="font-mono text-xs uppercase tracking-[0.22em] text-ink-400">Tools we build with</p>
     <button
       type="button"
       id="marquee-toggle"
@@ -70,7 +70,6 @@ const chipClass =
     btn.addEventListener("click", () => {
       const paused = btn.getAttribute("aria-pressed") !== "true";
       btn.setAttribute("aria-pressed", String(paused));
-      btn.setAttribute("aria-label", paused ? "Play scrolling technologies" : "Pause scrolling technologies");
       if (paused) viewport.dataset.paused = "";
       else delete viewport.dataset.paused;
       btn.querySelector(".marquee-icon-pause")?.classList.toggle("hidden", paused);

@@ -30,7 +30,7 @@ const options = [
           options.map((o) => (
             <Card variant="link" href={o.href} class="group">
               <div class="flex h-full flex-col">
-                <CardTitle>{o.title}</CardTitle>
+                <CardTitle as="h2">{o.title}</CardTitle>
                 <CardDescription class="flex-1">{o.description}</CardDescription>
                 <span class="mt-5 inline-flex items-center gap-1.5 text-sm text-brand-300">
                   Open

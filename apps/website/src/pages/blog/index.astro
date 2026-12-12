@@ -56,13 +56,13 @@ const description = "Practical writing on AI, automation, and building products 
                 <div class="flex h-full flex-col">
                   <div class="flex items-center gap-3">
                     <Badge tone="brand">{post.category}</Badge>
-                    <span class="font-mono text-xs text-ink-500">{post.readingTime} min read</span>
+                    <span class="font-mono text-xs text-ink-400">{post.readingTime} min read</span>
                   </div>
-                  <CardTitle as="h2" class="mt-4 text-xl transition-colors group-hover:text-white">
+                  <CardTitle as="h2" class="mt-4 text-xl transition-colors group-hover:text-brand-300">
                     {post.title}
                   </CardTitle>
                   <CardDescription class="mt-2 flex-1">{post.description}</CardDescription>
-                  <CardFooter class="mt-5 items-center justify-between border-t border-ink-800 pt-4 text-sm text-ink-500">
+                  <CardFooter class="mt-5 items-center justify-between border-t border-ink-800 pt-4 text-sm text-ink-400">
                     <span>{formatDate(post.publishedAt)}</span>
                     <span class="inline-flex items-center gap-1 text-brand-300">
                       Read <Icon name="arrow-right" size={15} />
