@@ -1,7 +1,6 @@
 ---
 import { faqSchema } from "@strophic/seo";
 import Badge from "../components/Badge.astro";
-import ComingSoon from "../components/ComingSoon.astro";
 import Card from "../components/ui/Card.astro";
 import Container from "../components/Container.astro";
 import CTASection from "../components/CTASection.astro";
@@ -9,8 +8,6 @@ import Hero from "../components/Hero.astro";
 import Icon from "../components/Icon.astro";
 import Newsletter from "../components/Newsletter.astro";
 import ProblemReviewSection from "../components/ProblemReviewSection.astro";
-import ProductCard from "../components/ProductCard.astro";
-import ProjectCard from "../components/ProjectCard.astro";
 import Section from "../components/Section.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import ServiceCard from "../components/ServiceCard.astro";
@@ -20,8 +17,6 @@ import { site } from "../config/site";
 import { industries } from "../data/industries";
 import {
   configString,
-  getFeaturedProducts,
-  getFeaturedProjects,
   getFeaturedTestimonials,
   getHomepageSections,
   getServices,
@@ -39,8 +34,6 @@ const wideTiles = new Set<number>(
         ? [0, 3, 5]
         : [],
 );
-const featuredProjects = await getFeaturedProjects();
-const featuredProducts = await getFeaturedProducts();
 const featuredTestimonials = await getFeaturedTestimonials();
 
 // Admin-controlled overrides (Homepage CMS). Absent/empty → built-in defaults.
@@ -262,72 +255,6 @@ const jsonLd = [faqSchema(homeFaqs)];
               ))}
             </ul>
           </Card>
-        </Container>
-      </Section>
-    )
-  }
-
-  <!-- Featured work -->
-  {
-    show("featured-work") && (
-      <Section>
-        <Container>
-          <div class="flex items-end justify-between gap-6">
-            <SectionHeading
-              eyebrow={configString(sec("featured-work"), "eyebrow") ?? "Selected work"}
-              title={sec("featured-work")?.title ?? "Outcomes we've shipped"}
-              intro={
-                sec("featured-work")?.subtitle ??
-                "A few recent engagements. Each one is a system in production, not a proof of concept."
-              }
-            />
-            <a
-              href="/work"
-              class="text-brand-300 hover:text-brand-200 hidden shrink-0 items-center gap-1.5 text-sm sm:inline-flex"
-            >
-              All case studies <Icon name="arrow-right" size={16} />
-            </a>
-          </div>
-          {featuredProjects.length > 0 ? (
-            <div class="mt-12 grid gap-5 md:grid-cols-3">
-              {featuredProjects.map((project) => (
-                <ProjectCard project={project} />
-              ))}
-            </div>
-          ) : (
-            <div class="mt-12">
-              <ComingSoon message="We're currently building. Case studies will be updated soon." />
-            </div>
-          )}
-        </Container>
-      </Section>
-    )
-  }
-
-  <!-- Featured products -->
-  {
-    show("featured-products") && (
-      <Section tone="muted">
-        <Container>
-          <SectionHeading
-            eyebrow={configString(sec("featured-products"), "eyebrow") ?? "Our products"}
-            title={sec("featured-products")?.title ?? "We build our own Micro-SaaS, too"}
-            intro={
-              sec("featured-products")?.subtitle ??
-              "The same playbook we use for clients, turned on problems we want solved. Proof we live our own advice."
-            }
-          />
-          {featuredProducts.length > 0 ? (
-            <div class="mt-12 grid gap-5 sm:grid-cols-2">
-              {featuredProducts.map((product) => (
-                <ProductCard product={product} />
-              ))}
-            </div>
-          ) : (
-            <div class="mt-12">
-              <ComingSoon message="We're currently building. Our Micro-SaaS products will be updated soon." />
-            </div>
-          )}
         </Container>
       </Section>
     )
