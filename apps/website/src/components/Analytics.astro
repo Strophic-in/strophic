@@ -1,7 +1,7 @@
 ---
 import { site } from "../config/site";
 
-const { posthogKey, posthogHost, product } = site.analytics;
+const { posthogKey, posthogHost, product, metaPixelId } = site.analytics;
 ---
 
 {
@@ -9,6 +9,44 @@ const { posthogKey, posthogHost, product } = site.analytics;
     <div id="ph-config" hidden data-key={posthogKey} data-host={posthogHost} data-product={product} />
   )
 }
+
+{metaPixelId && <div id="meta-pixel-config" hidden data-id={metaPixelId} />}
+
+<script>
+  // Meta Pixel: same idle-load and Do-Not-Track policy as PostHog. Defines the
+  // standard fbq queue, then injects fbevents.js; PageView fires on every load.
+  const metaEl = document.getElementById("meta-pixel-config");
+  if (metaEl && navigator.doNotTrack !== "1") {
+    const w = window as unknown as Record<string, unknown>;
+    const startMeta = () => {
+      if (w.fbq) return;
+      type Fbq = ((...args: unknown[]) => void) & {
+        queue: unknown[][];
+        loaded: boolean;
+        version: string;
+        callMethod?: (...args: unknown[]) => void;
+      };
+      const fbq = function (...args: unknown[]) {
+        if (fbq.callMethod) fbq.callMethod(...args);
+        else fbq.queue.push(args);
+      } as Fbq;
+      fbq.queue = [];
+      fbq.loaded = true;
+      fbq.version = "2.0";
+      w.fbq = fbq;
+      w._fbq = fbq;
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://connect.facebook.net/en_US/fbevents.js";
+      document.head.appendChild(s);
+      fbq("init", metaEl.dataset.id);
+      fbq("track", "PageView");
+    };
+    const idleMeta = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
+    if (idleMeta) idleMeta(startMeta);
+    else setTimeout(startMeta, 1500);
+  }
+</script>
 
 <script>
   // PostHog loads after the page is idle so it never competes with first paint.

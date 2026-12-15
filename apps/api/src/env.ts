@@ -36,6 +36,13 @@ const envSchema = z.object({
   // Cloudflare Pages (or any) deploy hook. POSTed to after content changes to
   // rebuild the static website. Server-side only - never exposed to the browser.
   DEPLOY_HOOK_URL: z.string().url().optional(),
+
+  // Meta Conversions API (server-side Lead events). Both required to enable; the
+  // token is a secret. META_TEST_EVENT_CODE routes events to Events Manager's
+  // "Test events" tab while verifying - remove it afterwards.
+  META_PIXEL_ID: z.string().optional(),
+  META_CAPI_TOKEN: z.string().optional(),
+  META_TEST_EVENT_CODE: z.string().optional(),
 });
 
 export interface StorageConfig {
@@ -61,6 +68,7 @@ export interface AppConfig {
   adminUrl: string;
   cronSecret?: string;
   deployHookUrl?: string;
+  meta: { pixelId?: string; capiToken?: string; testEventCode?: string };
 }
 
 /** Parse a "Name <email>" or "email" string into an EmailAddress. */
@@ -119,5 +127,10 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): AppConfig {
     adminUrl: env.ADMIN_URL,
     cronSecret: env.CRON_SECRET,
     deployHookUrl: env.DEPLOY_HOOK_URL,
+    meta: {
+      pixelId: env.META_PIXEL_ID,
+      capiToken: env.META_CAPI_TOKEN,
+      testEventCode: env.META_TEST_EVENT_CODE,
+    },
   };
 }

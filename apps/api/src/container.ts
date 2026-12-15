@@ -18,6 +18,7 @@ import { NewsletterService } from "./modules/newsletter/newsletter.service";
 import { ReminderService } from "./modules/reminders/reminder.service";
 import { SettingsService } from "./modules/settings/settings.service";
 import { DeployService } from "./services/deploy.service";
+import { MetaService } from "./services/meta.service";
 import { StorageService } from "./services/storage.service";
 
 /** Wired application dependencies, built once per process from config. */
@@ -58,7 +59,7 @@ export function createContainer(config: AppConfig): Container {
     auth: new AuthService({ repos, config, email }),
     media: new MediaService({ repos, storage, config }),
     settings: new SettingsService({ repos }),
-    leads: new LeadService({ repos, config, email }),
+    leads: new LeadService({ repos, config, email, meta: new MetaService({ config }) }),
     newsletter: new NewsletterService({ repos }),
     blog: new BlogService({ repos, config, email }),
     testimonials: new TestimonialService({ repos }),
