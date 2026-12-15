@@ -1,0 +1,118 @@
+---
+import Container from "../components/Container.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import { site } from "../config/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const description =
+  "How Strophic collects, uses and protects your information when you use strophic.in or contact us.";
+const updated = "15 December 2026";
+---
+
+<BaseLayout title="Privacy Policy" description={description}>
+  <PageHeader eyebrow="Legal" title="Privacy Policy" intro={`Last updated ${updated}.`} />
+
+  <Section>
+    <Container>
+      <div class="mx-auto max-w-2xl space-y-10 leading-relaxed text-ink-300">
+        <p>
+          This policy explains what {site.name} ("we", "us") collects when you visit
+          <a href={site.url} class="underline underline-offset-4">{site.url}</a>, contact us, or submit a
+          form from one of our ads on Facebook or Instagram, and how we use it.
+        </p>
+
+        <div>
+          <h2 class="text-xl text-ink-50">Information we collect</h2>
+          <ul class="mt-3 list-disc space-y-2 pl-5">
+            <li>
+              <strong>Details you give us:</strong> your name, email address, company, and the message you
+              write when you use our contact form, our newsletter signup, or a lead form on Facebook or
+              Instagram.
+            </li>
+            <li>
+              <strong>Usage data:</strong> pages visited, referring site, approximate location (country),
+              device and browser type, collected through analytics tools described below.
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-xl text-ink-50">How we use it</h2>
+          <ul class="mt-3 list-disc space-y-2 pl-5">
+            <li>To reply to your enquiry and discuss a project with you.</li>
+            <li>To send you the newsletter, only if you subscribed. You can unsubscribe at any time.</li>
+            <li>To understand how the site is used and to improve it.</li>
+            <li>To measure and improve our advertising on Meta platforms.</li>
+          </ul>
+          <p class="mt-3">We do not sell your personal information.</p>
+        </div>
+
+        <div>
+          <h2 class="text-xl text-ink-50">Cookies, analytics and advertising</h2>
+          <ul class="mt-3 list-disc space-y-2 pl-5">
+            <li>
+              <strong>PostHog</strong> (analytics) uses cookies to count visits and see which pages are
+              useful. We respect your browser's Do Not Track setting.
+            </li>
+            <li>
+              <strong>Meta Pixel and Conversions API</strong> (Meta Platforms) record visits and when you
+              submit our contact form, so we can measure our ads and show them to relevant people. When
+              you submit the form we may send Meta a hashed version of your email address and name, and
+              your IP address and browser details, to match the event to your Meta account.
+            </li>
+          </ul>
+          <p class="mt-3">
+            You can block cookies in your browser settings, turn off ad personalisation in your Meta ad
+            preferences, or use a browser extension that blocks trackers.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl text-ink-50">Who we share it with</h2>
+          <p class="mt-3">
+            Only service providers that help us run the site and our business: hosting (Vercel,
+            Cloudflare), database and storage (Neon, Supabase), email delivery (Resend, Zoho), analytics
+            (PostHog) and advertising measurement (Meta). They may only use your data to provide their
+            service to us. We may also disclose information if the law requires it.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl text-ink-50">How long we keep it</h2>
+          <p class="mt-3">
+            We keep enquiry details for as long as needed to respond and manage our relationship with you,
+            and delete them on request. Analytics data is retained according to our analytics provider's
+            standard retention.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl text-ink-50">Your choices and rights</h2>
+          <p class="mt-3">
+            You can ask us to access, correct or delete the personal information we hold about you, or to
+            stop sending you email. Email us at
+            <a href={`mailto:${site.email}`} class="underline underline-offset-4">{site.email}</a> and we
+            will respond within a reasonable time.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl text-ink-50">Security and children</h2>
+          <p class="mt-3">
+            We use reasonable technical measures to protect your information, but no system is completely
+            secure. Our services are not directed to children under 16.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl text-ink-50">Changes and contact</h2>
+          <p class="mt-3">
+            We may update this policy and will change the date above when we do. Questions? Contact
+            <a href={`mailto:${site.email}`} class="underline underline-offset-4">{site.email}</a>.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>
