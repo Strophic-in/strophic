@@ -3,6 +3,7 @@ import { type EmailProvider, leadConfirmationEmail, leadNotificationEmail } from
 import type { ContactInput, UpdateLeadInput } from "@strophic/validation";
 import type { AppConfig } from "../../env";
 import { NotFoundError } from "../../lib/errors";
+import type { MetaService } from "../../services/meta.service";
 
 const SOURCE_MAP: Record<string, LeadSource> = {
   instagram: "INSTAGRAM",
@@ -27,7 +28,12 @@ export interface LeadRequestMeta {
 
 export class LeadService {
   constructor(
-    private readonly deps: { repos: Repositories; config: AppConfig; email: EmailProvider },
+    private readonly deps: {
+      repos: Repositories;
+      config: AppConfig;
+      email: EmailProvider;
+      meta: MetaService;
+    },
   ) {}
 
   /** Persist a contact submission and fire confirmation + notification emails (best-effort). */
@@ -46,6 +52,17 @@ export class LeadService {
     });
 
     await this.sendNotifications(input);
+    // Server-side twin of the browser pixel's Lead event (best-effort, never throws).
+    await this.deps.meta.sendLead({
+      eventId: input.eventId ?? lead.id,
+      email: input.email,
+      name: input.name,
+      fbp: input.fbp,
+      fbc: input.fbc,
+      ip: meta.ip,
+      userAgent: meta.userAgent,
+      sourceUrl: meta.referrer,
+    });
     return { id: lead.id };
   }
 

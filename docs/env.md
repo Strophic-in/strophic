@@ -30,6 +30,9 @@ Local dev loads the repo-root `.env` (via `apps/api/src/server.ts` and
 | `ADMIN_URL` | yes | Admin origin (CORS + email links) |
 | `CRON_SECRET` | prod | Bearer token Vercel Cron sends to `/cron/*` |
 | `DEPLOY_HOOK_URL` | - | Cloudflare Pages deploy hook; POSTed after content changes to rebuild the static site. If unset, auto-rebuild + the admin "Rebuild" button are no-ops. |
+| `META_PIXEL_ID` | - | Meta dataset/pixel ID. With `META_CAPI_TOKEN`, enables server-side Lead events (Conversions API). If unset, no-op. |
+| `META_CAPI_TOKEN` | - | Conversions API access token (secret). Set in the Vercel API project only. |
+| `META_TEST_EVENT_CODE` | - | Optional. Routes events to Events Manager's Test events tab while verifying; remove afterwards. |
 
 ## Admin (`apps/admin`)
 

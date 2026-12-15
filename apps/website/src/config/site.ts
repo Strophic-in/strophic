@@ -33,6 +33,8 @@ export const site = {
     posthogKey: "phc_zKeVKiZxcVY7EqdFSRWzEk87iLLyN3YdoKDqVWz6iM8N",
     posthogHost: "https://us.i.posthog.com",
     product: "strophic-website",
+    // Meta Pixel / dataset ID (public). Empty string disables the pixel.
+    metaPixelId: "2014038029556315",
   },
 } as const;
 

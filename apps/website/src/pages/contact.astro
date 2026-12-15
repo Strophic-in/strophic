@@ -203,17 +203,23 @@ const socials: { label: string; href: string; icon: string }[] = [
     const button = form.querySelector("button[type=submit]") as HTMLButtonElement | null;
     if (button) button.disabled = true;
     msg.textContent = "Sending…";
+    // Meta Pixel: one id shared by the browser event and the API's server event
+    // so Meta dedupes them. fbp/fbc are Meta's own first-party cookies.
+    const eventId = crypto.randomUUID();
+    const cookie = (name: string) =>
+      document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`))?.[1];
     try {
       const res = await fetch(`${api}/api/v1/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, eventId, fbp: cookie("_fbp"), fbc: cookie("_fbc") }),
       });
       if (!res.ok) {
         msg.textContent = await readError(res);
         return;
       }
       form.reset();
+      (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq?.("track", "Lead", {}, { eventID: eventId });
       msg.textContent = "Thanks - we'll be in touch within one business day.";
     } catch {
       msg.textContent = GENERIC_ERROR;
