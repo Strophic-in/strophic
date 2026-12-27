@@ -34,6 +34,15 @@ const socials: { label: string; href: string; icon: string }[] = [
     <Container>
       <div class="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
         <div>
+          <Card id="ai-audit" variant="feature" class="mb-8 scroll-mt-28">
+            <CardTitle as="h2">Free 20-min AI audit</CardTitle>
+            <CardContent>
+              <p class="text-sm leading-relaxed text-ink-400">
+                A 20-minute call about how your business runs today and what we can automate. To book, choose
+                "Free 20-min AI audit" below and tell us which work takes up the most time.
+              </p>
+            </CardContent>
+          </Card>
           <form id="contact-form" class="grid gap-5" novalidate>
             <div class="sr-only" aria-hidden="true">
               <label
@@ -62,6 +71,7 @@ const socials: { label: string; href: string; icon: string }[] = [
                 <label for="service" class="mb-2 block text-sm text-ink-300">What do you need?</label>
                 <select id="service" name="service" class={fieldClass}>
                   <option value="">Select a service…</option>
+                  <option value="ai-audit">Free 20-min AI audit</option>
                   {services.map((s) => <option value={s.slug}>{s.title}</option>)}
                   <option value="other">Something else</option>
                 </select>
@@ -167,6 +177,15 @@ const socials: { label: string; href: string; icon: string }[] = [
   } catch {
     /* storage unavailable - the form works fine without prefill */
   }
+
+  // Links to #ai-audit (the announcement bar) preselect the audit. Also runs on
+  // hashchange, because the bar is clickable from this page too.
+  const serviceField = document.getElementById("service") as HTMLSelectElement | null;
+  function preselectAudit(): void {
+    if (serviceField && location.hash === "#ai-audit") serviceField.value = "ai-audit";
+  }
+  preselectAudit();
+  window.addEventListener("hashchange", preselectAudit);
 
   const GENERIC_ERROR = "Something went wrong. Please email us directly and we'll jump on it.";
 
