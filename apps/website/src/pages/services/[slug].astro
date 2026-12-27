@@ -10,6 +10,7 @@ import PageHeader from "../../components/PageHeader.astro";
 import Section from "../../components/Section.astro";
 import Card from "../../components/ui/Card.astro";
 import CardHeader from "../../components/ui/CardHeader.astro";
+import { serviceSeo } from "../../config/seo";
 import { site } from "../../config/site";
 import { getServices } from "../../lib/content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -20,7 +21,8 @@ export async function getStaticPaths() {
 }
 
 const { service } = Astro.props;
-const url = new URL(`/services/${service.slug}`, site.url).toString();
+const seo = serviceSeo[service.slug];
+const url = new URL(`/services/${service.slug}/`, site.url).toString();
 
 const jsonLd = [
   serviceSchema({
@@ -32,14 +34,20 @@ const jsonLd = [
   }),
   breadcrumbSchema([
     { name: "Home", url: site.url },
-    { name: "Services", url: new URL("/services", site.url).toString() },
+    { name: "Services", url: new URL("/services/", site.url).toString() },
     { name: service.title, url },
   ]),
   faqSchema(service.faqs),
 ];
 ---
 
-<BaseLayout title={service.title} description={service.summary} jsonLd={jsonLd}>
+<BaseLayout
+  title={service.title}
+  seoTitle={seo?.title}
+  description={seo?.description ?? service.summary}
+  image={seo?.image}
+  jsonLd={jsonLd}
+>
   <PageHeader eyebrow="Service" title={service.title} intro={service.summary} />
 
   <Section>
@@ -92,7 +100,7 @@ const jsonLd = [
             </div>
             <div class="mt-6 border-t border-ink-800 pt-6">
               <p class="text-sm text-ink-400">Ready to scope this for your team?</p>
-              <Button href="/contact" class="mt-4 w-full">Start a project</Button>
+              <Button href="/contact/" class="mt-4 w-full">Start a project</Button>
             </div>
           </Card>
         </aside>

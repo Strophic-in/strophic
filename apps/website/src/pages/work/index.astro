@@ -5,6 +5,7 @@ import Container from "../../components/Container.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import Section from "../../components/Section.astro";
+import { pageSeo } from "../../config/seo";
 import { getProjects } from "../../lib/content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
@@ -13,7 +14,12 @@ const description =
   "Selected case studies - AI assistants, automations, and custom platforms shipped to production for real teams.";
 ---
 
-<BaseLayout title="Work" description={description}>
+<BaseLayout
+  title="Work"
+  seoTitle={pageSeo.work.title}
+  description={pageSeo.work.description}
+  image={pageSeo.work.image}
+>
   <PageHeader eyebrow="Case studies" title="Systems we've shipped" intro={description} />
   <Section>
     <Container>

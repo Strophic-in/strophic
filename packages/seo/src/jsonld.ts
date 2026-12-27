@@ -48,6 +48,8 @@ export function breadcrumbSchema(items: { name: string; url: string }[]): JsonLd
 }
 
 export function articleSchema(input: {
+  /** Defaults to BlogPosting; use Article for case studies. */
+  type?: "Article" | "BlogPosting";
   headline: string;
   description: string;
   url: string;
@@ -60,14 +62,22 @@ export function articleSchema(input: {
 }): JsonLd {
   return {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    "@type": input.type ?? "BlogPosting",
     headline: input.headline,
     description: input.description,
     mainEntityOfPage: input.url,
     ...(input.image ? { image: input.image } : {}),
     ...(input.datePublished ? { datePublished: input.datePublished } : {}),
     ...(input.dateModified ? { dateModified: input.dateModified } : {}),
-    ...(input.authorName ? { author: { "@type": "Person", name: input.authorName } } : {}),
+    ...(input.authorName
+      ? {
+          author: {
+            // Company-bylined content is authored by the organization, not a person.
+            "@type": input.authorName === input.publisherName ? "Organization" : "Person",
+            name: input.authorName,
+          },
+        }
+      : {}),
     publisher: {
       "@type": "Organization",
       name: input.publisherName,

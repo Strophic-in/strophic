@@ -46,7 +46,7 @@ import Icon from "./Icon.astro";
       </button>
 
       <div class="hidden lg:flex">
-        <Button href="/contact" size="sm">Start a project</Button>
+        <Button href="/contact/" size="sm">Start a project</Button>
       </div>
 
       <button
@@ -65,7 +65,7 @@ import Icon from "./Icon.astro";
   <div id="mobile-menu" class="hidden border-t border-ink-900 bg-ink-950 lg:hidden">
     <ul class="space-y-1 px-6 py-4">
       {
-        [...primaryNav, { label: "Contact", href: "/contact" }].map((item) => (
+        [...primaryNav, { label: "Contact", href: "/contact/" }].map((item) => (
           <li>
             <a
               href={item.href}
@@ -77,7 +77,7 @@ import Icon from "./Icon.astro";
         ))
       }
       <li class="pt-2">
-        <Button href="/contact" class="w-full">Start a project</Button>
+        <Button href="/contact/" class="w-full">Start a project</Button>
       </li>
     </ul>
   </div>

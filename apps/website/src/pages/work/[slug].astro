@@ -1,5 +1,5 @@
 ---
-import { breadcrumbSchema } from "@strophic/seo";
+import { articleSchema, breadcrumbSchema } from "@strophic/seo";
 import Badge from "../../components/Badge.astro";
 import Container from "../../components/Container.astro";
 import CTASection from "../../components/CTASection.astro";
@@ -17,22 +17,38 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const url = new URL(`/work/${project.slug}`, site.url).toString();
+const url = new URL(`/work/${project.slug}/`, site.url).toString();
 const gradient = `linear-gradient(135deg, ${project.accent[0]}, ${project.accent[1]})`;
 const bodyHtml = renderBody(project.content);
 const jsonLd = [
+  articleSchema({
+    type: "Article",
+    headline: project.title,
+    description: project.summary,
+    url,
+    image: project.coverImage ?? undefined,
+    authorName: site.name,
+    publisherName: site.name,
+    publisherLogo: new URL("/favicon-512.png", site.url).toString(),
+  }),
   breadcrumbSchema([
     { name: "Home", url: site.url },
-    { name: "Work", url: new URL("/work", site.url).toString() },
+    { name: "Work", url: new URL("/work/", site.url).toString() },
     { name: project.title, url },
   ]),
 ];
 ---
 
-<BaseLayout title={project.title} description={project.summary} jsonLd={jsonLd}>
+<BaseLayout
+  title={project.title}
+  description={project.summary}
+  image={project.coverImage ?? undefined}
+  type="article"
+  jsonLd={jsonLd}
+>
   <Section class="!pb-0">
     <Container>
-      <a href="/work" class="inline-flex items-center gap-1.5 text-sm text-ink-400 hover:text-ink-100">
+      <a href="/work/" class="inline-flex items-center gap-1.5 text-sm text-ink-400 hover:text-ink-100">
         <Icon name="arrow-right" size={15} class="rotate-180" /> All case studies
       </a>
       <div class="mt-6 flex flex-wrap items-center gap-3">
@@ -44,7 +60,7 @@ const jsonLd = [
           project.logoImage && (
             <img
               src={project.logoImage}
-              alt=""
+              alt={`${project.title} logo`}
               class="h-12 w-12 shrink-0 rounded-xl border border-ink-800 object-cover sm:h-14 sm:w-14"
             />
           )
@@ -137,5 +153,5 @@ const jsonLd = [
     </Container>
   </Section>
 
-  <CTASection title="Have a project like this?" secondaryLabel="More case studies" secondaryHref="/work" />
+  <CTASection title="Have a project like this?" secondaryLabel="More case studies" secondaryHref="/work/" />
 </BaseLayout>

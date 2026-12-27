@@ -15,7 +15,7 @@ const textareaRows = size === "lg" ? 4 : 3;
 const buttonSize = size === "lg" ? "h-12 px-7 text-base" : "h-11 px-5 text-sm";
 ---
 
-<form action="/contact" method="get" data-problem-box class="flex w-full max-w-2xl flex-col gap-3">
+<form action="/contact/" method="get" data-problem-box class="flex w-full max-w-2xl flex-col gap-3">
   <label for={id} class="sr-only">Describe the problem you want solved</label>
   <textarea
     id={id}
@@ -53,7 +53,7 @@ const buttonSize = size === "lg" ? "h-12 px-7 text-base" : "h-11 px-5 text-sm";
           /* storage unavailable (private mode, quota) - still navigate */
         }
       }
-      location.href = "/contact";
+      location.href = "/contact/";
     });
   });
 </script>

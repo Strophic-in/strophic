@@ -13,6 +13,7 @@ import SectionHeading from "../components/SectionHeading.astro";
 import ServiceCard from "../components/ServiceCard.astro";
 import TechMarquee from "../components/TechMarquee.astro";
 import TestimonialCard from "../components/TestimonialCard.astro";
+import { pageSeo } from "../config/seo";
 import { site } from "../config/site";
 import { industries } from "../data/industries";
 import {
@@ -101,7 +102,13 @@ const homeFaqs = [
 const jsonLd = [faqSchema(homeFaqs)];
 ---
 
-<BaseLayout title={`${site.name} - ${site.tagline}`} description={site.description} jsonLd={jsonLd}>
+<BaseLayout
+  title={site.name}
+  seoTitle={pageSeo.home.title}
+  description={pageSeo.home.description}
+  image={pageSeo.home.image}
+  jsonLd={jsonLd}
+>
   {
     show("hero") && (
       <Hero
@@ -146,7 +153,7 @@ const jsonLd = [faqSchema(homeFaqs)];
                     image={s.image}
                     title={s.title}
                     summary={s.summary}
-                    href={`/services/${s.slug}`}
+                    href={`/services/${s.slug}/`}
                     featured={wideTiles.has(i)}
                   />
                 </div>

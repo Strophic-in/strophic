@@ -7,7 +7,7 @@
  * in `src/data/*` - so the site always renders, and switches to real content the
  * moment it exists (rebuild on publish keeps the static output fresh).
  */
-import { marked } from "marked";
+import { Marked } from "marked";
 import { readingTimeMinutes } from "@strophic/utils";
 import { type Product, products as fallbackProducts } from "../data/products";
 import { type Project, projects as fallbackProjects } from "../data/projects";
@@ -35,7 +35,14 @@ function useApi<T>(items: T[] | null): items is T[] {
   return Array.isArray(items) && items.length > 0;
 }
 
-const renderMarkdown = (md: string): string => marked.parse(md, { async: false });
+// CMS bodies often open with "# Title", but every page already renders its own <h1>.
+const markdown = new Marked({
+  walkTokens(token) {
+    if (token.type === "heading" && token.depth === 1) token.depth = 2;
+  },
+});
+
+const renderMarkdown = (md: string): string => markdown.parse(md, { async: false });
 
 // ── Homepage sections (admin-controlled block overrides) ──
 
@@ -330,6 +337,7 @@ export interface BlogPostView {
   description: string;
   category: string;
   tags: string[];
+  coverImage: string | null;
   publishedAt: Date;
   updatedAt: Date;
   readingTime: number;
@@ -344,6 +352,7 @@ const mapBlogPost = (d: BlogPostDTO): BlogPostView => {
     description: d.excerpt,
     category: d.category,
     tags: d.tags,
+    coverImage: d.coverImage,
     publishedAt: published,
     updatedAt: new Date(d.updatedAt),
     readingTime: d.readingTime || readingTimeMinutes(d.content),

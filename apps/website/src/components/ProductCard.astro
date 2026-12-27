@@ -23,7 +23,7 @@ const gradient = `linear-gradient(135deg, ${product.accent[0]}, ${product.accent
       product.logoImage ? (
         <img
           src={product.logoImage}
-          alt=""
+          alt={`${product.name} logo`}
           loading="lazy"
           class="h-11 w-11 rounded-xl border border-ink-800 object-cover"
         />
@@ -57,7 +57,7 @@ const gradient = `linear-gradient(135deg, ${product.accent[0]}, ${product.accent
   <CardFooter class="justify-between border-t border-ink-800 pt-4">
     <span class="text-sm text-ink-400">{product.pricing}</span>
     <a
-      href={`/products/${product.slug}`}
+      href={`/products/${product.slug}/`}
       class="inline-flex items-center gap-1 text-sm text-brand-300 hover:text-brand-200"
     >
       Details <Icon name="arrow-right" size={15} />

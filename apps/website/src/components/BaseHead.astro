@@ -5,6 +5,7 @@ import { getSocialLinks } from "../lib/content";
 
 interface Props {
   title: string;
+  seoTitle?: string;
   description: string;
   image?: string;
   type?: "website" | "article";
@@ -16,6 +17,7 @@ interface Props {
 
 const {
   title,
+  seoTitle,
   description,
   image,
   type = "website",
@@ -27,7 +29,7 @@ const {
 
 const isHome = Astro.url.pathname === "/";
 const canonical = new URL(Astro.url.pathname, site.url).toString();
-const fullTitle = formatTitle(title, site.name, isHome);
+const fullTitle = seoTitle ?? formatTitle(title, site.name, isHome);
 const desc = clampDescription(description);
 const ogImage = new URL(image ?? site.ogImage, site.url).toString();
 
@@ -64,6 +66,7 @@ const allLd = [...baseLd, ...jsonLd];
 <meta property="og:description" content={desc} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
+<meta property="og:image:alt" content={fullTitle} />
 {publishedTime && <meta property="article:published_time" content={publishedTime} />}
 {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 
