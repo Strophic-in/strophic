@@ -72,6 +72,7 @@ let meta: {
   category: string;
   tags: string[];
   author: string;
+  cover?: string;
   publishedAt: Date;
   updatedAt: Date;
   reading: number;
@@ -85,7 +86,8 @@ if (view) {
     description: view.description,
     category: view.category,
     tags: view.tags,
-    author: "Strophic",
+    author: site.name,
+    cover: view.coverImage ?? undefined,
     publishedAt: view.publishedAt,
     updatedAt: view.updatedAt,
     reading: view.readingTime,
@@ -98,23 +100,25 @@ if (view) {
     category: entry.data.category,
     tags: entry.data.tags,
     author: entry.data.author,
+    cover: entry.data.cover,
     publishedAt: entry.data.publishedAt,
     updatedAt: entry.data.updatedAt ?? entry.data.publishedAt,
     reading: readingTimeMinutes(entry.body ?? ""),
   };
   Content = (await render(entry)).Content;
 } else {
-  return Astro.redirect("/blog");
+  return Astro.redirect("/blog/");
 }
 
 const slug = view ? view.slug : entry?.id;
-const url = new URL(`/blog/${slug}`, site.url).toString();
+const url = new URL(`/blog/${slug}/`, site.url).toString();
 
 const jsonLd = [
   articleSchema({
     headline: meta.title,
     description: meta.description,
     url,
+    image: meta.cover ? new URL(meta.cover, site.url).toString() : undefined,
     datePublished: meta.publishedAt.toISOString(),
     dateModified: meta.updatedAt.toISOString(),
     authorName: meta.author,
@@ -123,7 +127,7 @@ const jsonLd = [
   }),
   breadcrumbSchema([
     { name: "Home", url: site.url },
-    { name: "Blog", url: new URL("/blog", site.url).toString() },
+    { name: "Blog", url: new URL("/blog/", site.url).toString() },
     { name: meta.title, url },
   ]),
 ];
@@ -132,6 +136,7 @@ const jsonLd = [
 <BaseLayout
   title={meta.title}
   description={meta.description}
+  image={meta.cover}
   type="article"
   publishedTime={meta.publishedAt.toISOString()}
   modifiedTime={meta.updatedAt.toISOString()}
@@ -139,7 +144,7 @@ const jsonLd = [
 >
   <Section class="!pb-0">
     <Container>
-      <a href="/blog" class="inline-flex items-center gap-1.5 text-sm text-ink-400 hover:text-ink-100">
+      <a href="/blog/" class="inline-flex items-center gap-1.5 text-sm text-ink-400 hover:text-ink-100">
         <Icon name="arrow-right" size={15} class="rotate-180" /> All posts
       </a>
       <div class="mx-auto mt-8 max-w-3xl">
@@ -175,7 +180,7 @@ const jsonLd = [
           <h2 class="text-2xl">Keep reading</h2>
           <div class="mt-8 grid gap-5 md:grid-cols-2">
             {related.map((r) => (
-              <Card variant="link" href={`/blog/${r.slug}`} class="group">
+              <Card variant="link" href={`/blog/${r.slug}/`} class="group">
                 <div class="flex h-full flex-col">
                   <Badge tone="brand">{r.category}</Badge>
                   <CardTitle class="mt-4 group-hover:text-brand-300">{r.title}</CardTitle>

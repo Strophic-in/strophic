@@ -24,7 +24,7 @@ export const site = {
   // `announcement` to null to hide the bar.
   announcement: {
     text: "Now booking new projects",
-    href: "/contact",
+    href: "/contact/",
   } as { text: string; href: string } | null,
   // PostHog Cloud (US). The project key is public by design (it ships to browsers).
   // Cookies are on and there is no consent banner yet; add one when traffic grows.
@@ -44,32 +44,32 @@ export interface NavItem {
 }
 
 export const primaryNav: NavItem[] = [
-  { label: "Services", href: "/services" },
-  { label: "Problem Review", href: "/problem-review" },
-  { label: "Work", href: "/work" },
-  { label: "Products", href: "/products" },
-  { label: "About", href: "/about" },
-  { label: "Blog", href: "/blog" },
+  { label: "Services", href: "/services/" },
+  { label: "Problem Review", href: "/problem-review/" },
+  { label: "Work", href: "/work/" },
+  { label: "Products", href: "/products/" },
+  { label: "About", href: "/about/" },
+  { label: "Blog", href: "/blog/" },
 ];
 
 export const footerNav: { title: string; items: NavItem[] }[] = [
   {
     title: "Company",
     items: [
-      { label: "About", href: "/about" },
-      { label: "Careers", href: "/careers" },
-      { label: "Contact", href: "/contact" },
-      { label: "Privacy", href: "/privacy" },
+      { label: "About", href: "/about/" },
+      { label: "Careers", href: "/careers/" },
+      { label: "Contact", href: "/contact/" },
+      { label: "Privacy", href: "/privacy/" },
     ],
   },
   {
     title: "Work",
     items: [
-      { label: "Case studies", href: "/work" },
-      { label: "Micro-SaaS", href: "/products" },
-      { label: "Services", href: "/services" },
-      { label: "Problem Review", href: "/problem-review" },
-      { label: "Blog", href: "/blog" },
+      { label: "Case studies", href: "/work/" },
+      { label: "Micro-SaaS", href: "/products/" },
+      { label: "Services", href: "/services/" },
+      { label: "Problem Review", href: "/problem-review/" },
+      { label: "Blog", href: "/blog/" },
     ],
   },
 ];

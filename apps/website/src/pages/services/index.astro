@@ -7,6 +7,7 @@ import ServiceCard from "../../components/ServiceCard.astro";
 import Card from "../../components/ui/Card.astro";
 import CardDescription from "../../components/ui/CardDescription.astro";
 import CardTitle from "../../components/ui/CardTitle.astro";
+import { pageSeo } from "../../config/seo";
 import { getServices } from "../../lib/content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
@@ -15,7 +16,12 @@ const description =
   "AI integration, workflow automation, custom software, agents, cloud integrations, and Micro-SaaS development - the full path from idea to shipped system.";
 ---
 
-<BaseLayout title="Services" description={description}>
+<BaseLayout
+  title="Services"
+  seoTitle={pageSeo.services.title}
+  description={pageSeo.services.description}
+  image={pageSeo.services.image}
+>
   <PageHeader
     eyebrow="Services"
     title="Everything you need to ship AI that works"
@@ -24,7 +30,7 @@ const description =
 
   <Section>
     <Container>
-      <Card variant="feature" href="/problem-review" data-reveal class="group mb-10">
+      <Card variant="feature" href="/problem-review/" data-reveal class="group mb-10">
         <CardTitle as="h2" class="text-2xl sm:text-3xl">Not sure which service you need?</CardTitle>
         <CardDescription class="max-w-md text-base">
           Give us the problem. We study the market, compare the options, and recommend the best solution - that is a Problem Review.
@@ -33,7 +39,7 @@ const description =
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {
           services.map((s) => (
-            <ServiceCard icon={s.icon} image={s.image} title={s.title} summary={s.summary} href={`/services/${s.slug}`} />
+            <ServiceCard icon={s.icon} image={s.image} title={s.title} summary={s.summary} href={`/services/${s.slug}/`} />
           ))
         }
       </div>

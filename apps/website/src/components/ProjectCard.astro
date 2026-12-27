@@ -11,7 +11,7 @@ interface Props {
 }
 const { project } = Astro.props;
 const gradient = `linear-gradient(135deg, ${project.accent[0]}, ${project.accent[1]})`;
-const caseStudyHref = `/work/${project.slug}`;
+const caseStudyHref = `/work/${project.slug}/`;
 // The title opens the live project when a URL is set; the cover always opens the case study.
 const titleHref = project.url ?? caseStudyHref;
 const isExternal = Boolean(project.url);
@@ -52,7 +52,7 @@ const isExternal = Boolean(project.url);
         project.logoImage && (
           <img
             src={project.logoImage}
-            alt=""
+            alt={`${project.title} logo`}
             loading="lazy"
             class="h-9 w-9 shrink-0 rounded-lg border border-ink-800 object-cover"
           />

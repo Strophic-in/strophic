@@ -356,6 +356,12 @@ Build strictly in order; each phase is independently shippable and must pass §5
   price/turnaround (none is shown today), confirm the announcement-bar text, confirm the OpenAI chip in
   `TechMarquee`.
 
+- **SEO/GEO fixes** (December 2026): search titles, descriptions and social previews live in
+  `apps/website/src/config/seo.ts` (services keyed by slug), separate from the visible headings. Social previews are
+  committed PNGs from `apps/website/scripts/generate-og.mjs`; products and case studies use their CMS cover image.
+  Internal links and JSON-LD URLs must end in `/`, because Cloudflare Pages redirects the bare path. CMS Markdown `#`
+  headings render as `<h2>` so each page keeps one `<h1>`.
+
 When a phase completes, tick it here and bump "Current phase".
 
 ### Security hardening backlog (from the Phase 1 review)

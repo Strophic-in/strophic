@@ -18,20 +18,25 @@ export async function getStaticPaths() {
 }
 
 const { product } = Astro.props;
-const url = new URL(`/products/${product.slug}`, site.url).toString();
+const url = new URL(`/products/${product.slug}/`, site.url).toString();
 const bodyHtml = renderBody(product.content);
 const tone = product.status === "LIVE" ? "live" : product.status === "BETA" ? "brand" : "amber";
 const jsonLd = [
-  softwareAppSchema({ name: product.name, description: product.tagline, url }),
+  softwareAppSchema({ name: product.name, description: product.description, url }),
   breadcrumbSchema([
     { name: "Home", url: site.url },
-    { name: "Products", url: new URL("/products", site.url).toString() },
+    { name: "Products", url: new URL("/products/", site.url).toString() },
     { name: product.name, url },
   ]),
 ];
 ---
 
-<BaseLayout title={product.name} description={product.tagline} jsonLd={jsonLd}>
+<BaseLayout
+  title={product.name}
+  description={product.description}
+  image={product.coverImage ?? undefined}
+  jsonLd={jsonLd}
+>
   <PageHeader eyebrow="Micro-SaaS" title={product.name} intro={product.tagline} />
   <Section>
     <Container>
@@ -94,7 +99,7 @@ const jsonLd = [
                   Visit {product.name} <Icon name="external-link" size={16} />
                 </Button>
               ) : (
-                <Button href="/contact" class="mt-5 w-full">
+                <Button href="/contact/" class="mt-5 w-full">
                   {product.status === "SOON" ? "Join the waitlist" : "Get access"}
                 </Button>
               )

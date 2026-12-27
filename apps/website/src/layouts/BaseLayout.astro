@@ -8,6 +8,8 @@ import "../styles/global.css";
 
 interface Props {
   title: string;
+  /** Complete <title>, brand included. Overrides the default "Page - Strophic". */
+  seoTitle?: string;
   description: string;
   image?: string;
   type?: "website" | "article";

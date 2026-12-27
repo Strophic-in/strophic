@@ -12,6 +12,7 @@ import Card from "../components/ui/Card.astro";
 import CardDescription from "../components/ui/CardDescription.astro";
 import CardHeader from "../components/ui/CardHeader.astro";
 import CardTitle from "../components/ui/CardTitle.astro";
+import { pageSeo } from "../config/seo";
 import { site } from "../config/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
@@ -59,7 +60,7 @@ const faqs = [
   },
 ];
 
-const url = new URL("/problem-review", site.url).toString();
+const url = new URL("/problem-review/", site.url).toString();
 const jsonLd = [
   serviceSchema({ name: "Problem Review", description, url, providerName: site.name, providerUrl: site.url }),
   breadcrumbSchema([
@@ -70,7 +71,13 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title="Problem Review" description={description} jsonLd={jsonLd}>
+<BaseLayout
+  title="Problem Review"
+  seoTitle={pageSeo.problemReview.title}
+  description={pageSeo.problemReview.description}
+  image={pageSeo.problemReview.image}
+  jsonLd={jsonLd}
+>
   <PageHeader
     eyebrow="Problem Review"
     title="Give us a problem. We'll tell you the best way to solve it."
