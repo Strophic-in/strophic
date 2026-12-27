@@ -343,8 +343,8 @@ Build strictly in order; each phase is independently shippable and must pass §5
 - **Homepage redesign (contact-first)** - spec: `docs/superpowers/specs/2026-12-11-homepage-redesign-design.md`.
   The hero has an illustrative `HeroDemo` and a paste-your-problem `ProblemBox`; submitting stores the text in
   sessionStorage key `contact-prefill`, and `/contact` prefills its message field. `TechMarquee` shows the stack
-  strip. The announcement bar is `site.announcement` in `apps/website/src/config/site.ts`; its text is a
-  placeholder that must reflect real availability before launch (set to `null` to hide it). `CTASection` embeds
+  strip. The announcement bar is `site.announcement` in `apps/website/src/config/site.ts`; it promotes the
+  free 20-min AI audit from the Instagram ads and links to `/contact/#ai-audit`, which preselects it in the form (set to `null` to hide it). `CTASection` embeds
   the `ProblemBox`, so every page using it carries it.
 - **Site cards + Problem Review** - spec `docs/superpowers/specs/2026-12-11-site-cards-problem-review-design.md`.
   Website cards are zero-JS `.astro` primitives in `apps/website/src/components/ui/` (`Card` variants
@@ -353,7 +353,7 @@ Build strictly in order; each phase is independently shippable and must pass §5
   tints map to darker steps for contrast. The named client offer **Problem Review** (written market scan + options
   comparison + recommendation before any build) has a homepage section (`ProblemReviewSection`, illustrative
   example) and a `/problem-review` page with Service/FAQ JSON-LD. **Owner TODOs:** give real Problem Review
-  price/turnaround (none is shown today), confirm the announcement-bar text, confirm the OpenAI chip in
+  price/turnaround (none is shown today), confirm the OpenAI chip in
   `TechMarquee`.
 
 - **SEO/GEO fixes** (December 2026): search titles, descriptions and social previews live in

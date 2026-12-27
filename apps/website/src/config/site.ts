@@ -20,12 +20,13 @@ export const site = {
     github: "https://github.com/Strophic-in",
   },
   // Slim bar above the header. Set to null to hide it.
-  // PLACEHOLDER claim: keep the text truthful about current availability, or set
-  // `announcement` to null to hide the bar.
+  // Matches the call to action in the Instagram ads, so change both together. The
+  // hash preselects the audit in the contact form.
   announcement: {
-    text: "Now booking new projects",
-    href: "/contact/",
-  } as { text: string; href: string } | null,
+    text: "Free 20-min AI audit: see what we can automate",
+    label: "Book yours",
+    href: "/contact/#ai-audit",
+  } as { text: string; label: string; href: string } | null,
   // PostHog Cloud (US). The project key is public by design (it ships to browsers).
   // Cookies are on and there is no consent banner yet; add one when traffic grows.
   // Set `posthogKey` to "" to disable tracking.
