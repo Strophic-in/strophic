@@ -1,5 +1,4 @@
 ---
-import Badge from "./Badge.astro";
 import Icon from "./Icon.astro";
 import Card from "./ui/Card.astro";
 
@@ -27,10 +26,7 @@ const options = [
 ---
 
 <Card variant="comparison" as="figure" data-reveal aria-label="Illustrative Problem Review example">
-  <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 sm:px-8">
-    <Badge tone="amber">Illustrative example - not a real client</Badge>
-    <span class="font-mono text-[0.7rem] uppercase tracking-wider text-ink-400">Problem Review</span>
-  </div>
+  <p class="px-6 py-4 font-mono text-[0.7rem] uppercase tracking-wider text-ink-400 sm:px-8">Example Problem Review</p>
 
   <div class="px-6 py-7 sm:px-8">
     <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-300">1 · The problem</p>
